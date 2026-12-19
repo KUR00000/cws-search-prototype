@@ -9,3 +9,8 @@ Read-only Google Drive search overlay prototype built for the **Centre for Wildl
 - `refresh_sample_index.py` — Repeatable non-destructive add & refresh step (`TS3024`)
 - `cws_search_prototype.py` — Plain-word image search, DB-derived filters, dual-mode source links, and 3-tier usage rights (`TS3027`–`TS3028`)
 - `test_image_retrieval.py` — 18/18 automated image retrieval & per-card source-link verification (`TS3029`)
+
+## Task 4 Grounded Fact Lookup (`TS3031`–`TS3032`)
+- `CWSSearchEngine.get_fact_sources()` & `CWSSearchEngine.search_facts()` in `cws_search_prototype.py`
+- Queries **only** `APPROVED`, dated, `eligible_for_fact_lookup=1`, caller-authorized documents (`SIM-09`, `SIM-10`); strictly excludes unapproved drafts (`SIM-11`) and restricted files (`SIM-12`).
+- Verified 12/12 passing in `test_fact_lookup.py` (`python3 test_fact_lookup.py`).

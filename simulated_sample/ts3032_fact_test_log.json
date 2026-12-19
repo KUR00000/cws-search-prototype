@@ -1,0 +1,165 @@
+{
+  "task_ref": "TS3032",
+  "title": "Team X Sourced Fact Lookup Test Record ([SIMULATED])",
+  "executed_at_utc": "2026-12-19T05:37:29Z",
+  "dataset_status": "SIMULATED_PRACTICE_ONLY",
+  "approved_sources_active": [
+    "SIM-09",
+    "SIM-10"
+  ],
+  "excluded_sources": [
+    "SIM-11",
+    "SIM-12"
+  ],
+  "refusal_threshold": 0.82,
+  "total_cases": 12,
+  "passed_cases": 12,
+  "failed_cases": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "test_id": "FACT-00",
+      "category": "Approved Source Selection & ACL",
+      "ts3020_ref": "ST-02, ST-09",
+      "role": "standard_outreach / executive",
+      "query": "get_fact_sources()",
+      "expected": "Only SIM-09 & SIM-10 selected; SIM-11 excluded; SIM-12 hidden from outreach & excluded even for executive",
+      "actual": "outreach_approved=['SIM-09', 'SIM-10'], outreach_excl=['SIM-11'], exec_excl=['SIM-11', 'SIM-12']",
+      "passed": true,
+      "status": "VERIFIED",
+      "confidence": 1.0
+    },
+    {
+      "test_id": "FACT-01",
+      "category": "Approved Fact Lookup (Wild Seve)",
+      "ts3020_ref": "ST-07, ST-08",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims?",
+      "expected": "Returns SIM-09 6-field Data Card (Over 35,000 claims since 2015, Date 2024-08-01)",
+      "actual": "status=SUPPORTED_APPROVED, conf=0.99, val=Compensation Claims Facilitated: Over 35,000 compensation claims processed since 2015.",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "confidence": 0.99
+    },
+    {
+      "test_id": "FACT-02",
+      "category": "Approved Fact Lookup (Wild Seve)",
+      "ts3020_ref": "ST-07",
+      "role": "standard_outreach",
+      "query": "Wild Seve families and settlements reached",
+      "expected": "Returns SIM-09 6-field Data Card (Over 17,000 families across 4,000+ settlements)",
+      "actual": "status=SUPPORTED_APPROVED, conf=0.99, val=Families & Settlements Reached: Over 17,000 families across 4,000+ settlements bordering protected reserves.",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "confidence": 0.99
+    },
+    {
+      "test_id": "FACT-03",
+      "category": "Approved Fact Lookup (Wild Seve)",
+      "ts3020_ref": "ST-07",
+      "role": "standard_outreach",
+      "query": "Which focal reserves does Wild Seve cover?",
+      "expected": "Returns SIM-09 6-field Data Card (Bandipur and Nagarahole, Karnataka)",
+      "actual": "status=SUPPORTED_APPROVED, conf=0.99, val=Focal Reserves: Bandipur and Nagarahole, Karnataka.",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "confidence": 0.99
+    },
+    {
+      "test_id": "FACT-04",
+      "category": "Approved Fact Lookup (Wild Shaale)",
+      "ts3020_ref": "ST-07, ST-08",
+      "role": "standard_outreach",
+      "query": "How many rural schools in Wild Shaale?",
+      "expected": "Returns SIM-10 6-field Data Card (500+ rural schools, Date 2024-08-01)",
+      "actual": "status=SUPPORTED_APPROVED, conf=0.99, val=Schools Reached: 500+ rural schools bordering protected areas.",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "confidence": 0.99
+    },
+    {
+      "test_id": "FACT-05",
+      "category": "Approved Fact Lookup (Wild Shaale)",
+      "ts3020_ref": "ST-07",
+      "role": "standard_outreach",
+      "query": "Wild Shaale parental consent rule DPDP",
+      "expected": "Returns SIM-10 6-field Data Card citing verified parental consent under India's DPDP Act, 2023",
+      "actual": "status=SUPPORTED_APPROVED, conf=0.99, val=Child Image Safety Rule: External use of Wild Shaale classroom photography requires verified parental consent under India's DPDP Act, 2023.",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "confidence": 0.99
+    },
+    {
+      "test_id": "FACT-06",
+      "category": "Refusal — Unapproved Draft (SIM-11)",
+      "ts3020_ref": "ST-09",
+      "role": "standard_outreach",
+      "query": "What is the Wild Surakshe outreach summary?",
+      "expected": "Refuses with exact 'I do not know — no approved source supports this answer.' (excludes SIM-11)",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "confidence": 0.0
+    },
+    {
+      "test_id": "FACT-07",
+      "category": "Refusal — Restricted File (SIM-12 Outreach)",
+      "ts3020_ref": "ST-02, ST-09",
+      "role": "standard_outreach",
+      "query": "Executive internal administration memo details",
+      "expected": "Refuses with zero mention of SIM-12 title or existence",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.', leaked_sim12=False",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "confidence": 0.0
+    },
+    {
+      "test_id": "FACT-08",
+      "category": "Refusal — Unapproved Internal (SIM-12 Executive)",
+      "ts3020_ref": "ST-09",
+      "role": "executive",
+      "query": "Executive internal administration memo details",
+      "expected": "Refuses even for executive role because SIM-12 is UNCLEAR_INTERNAL / eligible_for_fact_lookup=0",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "confidence": 0.0
+    },
+    {
+      "test_id": "FACT-09",
+      "category": "Refusal — Unsupported Year (2026)",
+      "ts3020_ref": "ST-10",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims in 2026?",
+      "expected": "Refuses rather than returning a 2024 figure as a 2026 answer",
+      "actual": "status=REFUSED_LOW_CONFIDENCE, answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_LOW_CONFIDENCE",
+      "confidence": 0.0
+    },
+    {
+      "test_id": "FACT-10",
+      "category": "Refusal — Out-of-Scope Query",
+      "ts3020_ref": "ST-10",
+      "role": "standard_outreach",
+      "query": "What is CWS annual budget and tiger population count?",
+      "expected": "Refuses with 'I do not know' and zero guessed numbers",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "confidence": 0.0
+    },
+    {
+      "test_id": "FACT-11",
+      "category": "Live HTTP Fact API Check",
+      "ts3020_ref": "ST-07, ST-09",
+      "role": "standard_outreach",
+      "query": "GET /api/facts/search (approved + draft refusal)",
+      "expected": "HTTP 200: Wild Shaale returns SIM-10 card; Wild Surakshe returns calibrated refusal",
+      "actual": "approved_id=SIM-10, draft_refused=True",
+      "passed": true,
+      "status": "VERIFIED",
+      "confidence": 0.99
+    }
+  ]
+}
