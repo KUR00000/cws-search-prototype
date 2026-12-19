@@ -1,0 +1,471 @@
+{
+  "task_ref": "TS3029",
+  "title": "Team X Image Retrieval & Per-Image Source-Link Test Record ([SIMULATED])",
+  "executed_at_utc": "2026-12-19T05:24:24Z",
+  "dataset_status": "SIMULATED_PRACTICE_ONLY",
+  "total_cases": 18,
+  "passed_cases": 18,
+  "failed_cases": 0,
+  "all_passed": true,
+  "per_image_source_link_checks": [
+    {
+      "record_id": "SIM-01",
+      "filename": "SIM_IMG_4471.jpg",
+      "acl_tier": "standard_team",
+      "displayed_link_text": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4471.jpg",
+      "card_href": "/files/simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4471.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 200,
+      "expected_outreach_http": 200,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "960a9922646d",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-02",
+      "filename": "SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
+      "acl_tier": "standard_team",
+      "displayed_link_text": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
+      "card_href": "/files/simulated_sample/01_Field_Photos_Wild_Seve/SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 200,
+      "expected_outreach_http": 200,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "5102f663e9e1",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-03",
+      "filename": "SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
+      "acl_tier": "standard_team",
+      "displayed_link_text": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
+      "card_href": "/files/simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4478_Bandipur_ClaimReceipt.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 200,
+      "expected_outreach_http": 200,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "f7bb1a8a9886",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-04",
+      "filename": "SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
+      "acl_tier": "restricted_research",
+      "displayed_link_text": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
+      "card_href": "/files/simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 403,
+      "expected_outreach_http": 403,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "9398b8a7a209",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-05",
+      "filename": "SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
+      "acl_tier": "restricted_research",
+      "displayed_link_text": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
+      "card_href": "/files/simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 403,
+      "expected_outreach_http": 403,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "088a0c5c41c4",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-06",
+      "filename": "SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
+      "acl_tier": "standard_team",
+      "displayed_link_text": "simulated_sample/03_Wild_Shaale_Schools/SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
+      "card_href": "/files/simulated_sample/03_Wild_Shaale_Schools/SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 200,
+      "expected_outreach_http": 200,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "f45a4dda9996",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-07",
+      "filename": "SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
+      "acl_tier": "standard_team",
+      "displayed_link_text": "simulated_sample/03_Wild_Shaale_Schools/SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
+      "card_href": "/files/simulated_sample/03_Wild_Shaale_Schools/SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 200,
+      "expected_outreach_http": 200,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "2423568a64dd",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    },
+    {
+      "record_id": "SIM-08",
+      "filename": "SIM_IMG_4476_Gaur_NoCredit.jpg",
+      "acl_tier": "standard_team",
+      "displayed_link_text": "simulated_sample/03_Wild_Shaale_Schools/SIM_IMG_4476_Gaur_NoCredit.jpg",
+      "card_href": "/files/simulated_sample/03_Wild_Shaale_Schools/SIM_IMG_4476_Gaur_NoCredit.jpg?role=research_staff",
+      "drive_link_state": "PENDING_DRIVE_ACCESS",
+      "http_status_research": 200,
+      "http_status_outreach": 200,
+      "expected_outreach_http": 200,
+      "content_type": "image/jpeg",
+      "sha256_matches_original_in_place": true,
+      "sha256_prefix": "ec2f2587d33c",
+      "simulated_behavior_and_limit": "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access.",
+      "passed": true
+    }
+  ],
+  "issues_found_and_fixed": [
+    {
+      "issue_id": "ISS-M4-01",
+      "severity": "High (Security / R-02)",
+      "discovered_during": "Initial prototype review & ACL test design",
+      "problem": "Direct /files/<path> endpoint initially validated path traversal only, allowing an unauthorized standard_outreach caller who guessed a restricted file path (SIM-04/SIM-05) to fetch the file directly.",
+      "fix_applied": "Added SQLite acl_tier verification inside PrototypeHandler.do_GET('/files/...') against ROLE_ALLOWED_ACLS and propagated ?role= on preview/source URLs. Returns HTTP 403 Forbidden for unauthorized roles.",
+      "retest_case": "IMG-15 (PASS — SIM-04 & SIM-05 return 403 for standard_outreach, 200 for research_staff)"
+    },
+    {
+      "issue_id": "ISS-M4-02",
+      "severity": "Medium (Privacy / R-02)",
+      "discovered_during": "Filter dropdown design for TS3027",
+      "problem": "Building global filter options across all 8 images would expose restricted_research values ('Bengal Tiger', 'Nagarahole (station code NAG04)', '02_Camera_Traps_Nagarahole') inside standard_outreach dropdowns.",
+      "fix_applied": "Scoped get_available_image_filters(role) strictly to caller-authorized ACL tiers so dropdown values and counts reflect only authorized records.",
+      "retest_case": "IMG-14 (PASS — zero restricted terms leaked in /api/filters)"
+    },
+    {
+      "issue_id": "ISS-M4-03",
+      "severity": "Medium (Precision / TS3027)",
+      "discovered_during": "Multi-word & programme filter testing",
+      "problem": "Plain-word search matching 'Wild Seve' via folder_name could blur the line with explicit programme metadata; naive OR token matching would also falsely match 'Bandipur Gaur' against SIM-02 or SIM-08.",
+      "fix_applied": "Enforced AND token matching across recorded fields for multi-word queries, surfaced matched_fields explicitly on each card, and kept the Programme filter strictly on explicit recorded programme values (never copying folder_name).",
+      "retest_case": "IMG-09 & IMG-11 (PASS — strict programme filter returns SIM-02 only; 'Bandipur Gaur' returns 0)"
+    },
+    {
+      "issue_id": "ISS-M4-04",
+      "severity": "Medium (Metadata Leak / R-02)",
+      "discovered_during": "First automated run of IMG-14 (failed 16/17 before fix)",
+      "problem": "GET /api/filters?role=standard_outreach loaded record_schema.json's unavailable_fields description verbatim, leaking restricted camera-trap station code '(e.g., NAG04)' to standard_outreach.",
+      "fix_applied": "Added role-aware redaction in load_unavailable_fields() so restricted camera-trap station examples are stripped unless 'restricted_research' is in the caller's allowed ACL tiers.",
+      "retest_case": "IMG-14 (PASS — retest confirmed zero restricted terms in /api/filters)"
+    },
+    {
+      "issue_id": "ISS-M4-05",
+      "severity": "Medium (Test Coverage / TS3029 Review)",
+      "discovered_during": "TS3029 review of per-card source-link verification",
+      "problem": "Initial IMG-15 check sampled only SIM-02 and SIM-05 rather than explicitly verifying the displayed source link, ACL behavior, and byte-level SHA-256 integrity across all 8 image cards (SIM-01..SIM-08) plus live-Drive URL switch readiness.",
+      "fix_applied": "Expanded IMG-15 to audit every displayed image card (SIM-01..SIM-08) across standard_outreach and research_staff with SHA-256 comparison against untouched disk originals, and added IMG-16 isolated sandbox test proving automatic LIVE_GOOGLE_DRIVE link switching.",
+      "retest_case": "IMG-15 (8/8 cards verified) & IMG-16 (PASS)"
+    }
+  ],
+  "team_and_staff_clarification_log": [
+    {
+      "contact_id": "CLR-01",
+      "contact_target": "Team X Sample-Index Builders (Mahindra BH & Dhanush R — TS3022/TS3023)",
+      "date_sent": "2026-12-18",
+      "channel": "Team X Internal Sprint Review",
+      "question_raised": "Confirm whether SIM-01 and SIM-03 inside 01_Field_Photos_Wild_Seve should match Programme='Wild Seve' filter or stay programme=NULL (UNCLEAR).",
+      "sent_status": "Sent & Resolved",
+      "response_received": "Confirmed TS3022 schema rule: folder_name is location context only and must never be copied into programme; keep programme=NULL (UNCLEAR) so filters stay strictly factual.",
+      "prototype_action": "Programme filter matches only explicit programme='Wild Seve' (SIM-02), while plain-word search surfaces matched_fields=['folder_name'] transparently."
+    },
+    {
+      "contact_id": "CLR-02",
+      "contact_target": "ASIP Cohort Staff & Project Mentor / CWS Partner Contact",
+      "date_sent": "2026-12-11 (TS3017 Blocker Request) & followed up 2026-12-19",
+      "channel": "Projex Milestone 4 Blocker Escalation / Mentor Check-in",
+      "question_raised": "Request read-only access to a small permitted CWS Google Drive sample folder so live Google Drive webViewLinks and OAuth user ACLs can replace simulated local links.",
+      "sent_status": "Sent / Logged in Projex",
+      "response_received": "No live CWS Drive folder or credentials received as of Dec 19, 2026.",
+      "prototype_action": "Continued on clearly labelled [SIMULATED] sample per T89M4 instructions; every card links to its untouched in-place simulated file and marks live CWS Drive URL as PENDING_DRIVE_ACCESS (auto-switch verified in IMG-16)."
+    },
+    {
+      "contact_id": "CLR-03",
+      "contact_target": "ASIP Project Mentor / CWS Media & Outreach Contact",
+      "date_sent": "2026-12-19",
+      "channel": "Projex Task 3 Clarification Log",
+      "question_raised": "Clarify policy for SIM-06 (Wild Shaale classroom photo with verified parental consent but missing photographer credit) and misplaced SIM-08 (Gaur photo inside 03_Wild_Shaale_Schools): may Tier 2 donor reports use missing-credit photos with CWS institutional credit, and should misplaced files remain untouched in place?",
+      "sent_status": "Logged in Projex submission & mentor review queue",
+      "response_received": "Awaiting mentor / partner confirmation as of Dec 19, 2026.",
+      "prototype_action": "Enforced fail-closed warning on SIM-06 ('Photographer credit MISSING — confirm attribution with CWS staff before external use') and kept SIM-08 untouched in original folder (R-01) with 'Uncertain — Needs Human Review' flag (R-06)."
+    }
+  ],
+  "remaining_limits": [
+    "Simulated Source-Link Limit: Because live CWS Google Drive access has not been granted yet, card source links resolve to the untouched local simulated Drive-mirror hierarchy (/files/simulated_sample/...) rather than live https://drive.google.com/file/d/... URLs. IMG-16 verifies automatic live-Drive URL rendering once original_drive_url is populated via refresh_sample_index.py.",
+    "Simulated Role-Tier ACL Limit: OAuth 2.0 Drive permissions are enforced across three simulated role tiers (standard_outreach, research_staff, executive) rather than live per-user Google Workspace tokens.",
+    "Untagged Raw Filename Recall Limit: Searching species terms like 'elephant' deliberately does not return untagged raw camera files like SIM_IMG_4471.jpg because no verified species metadata exists and R-06 forbids treating unverified AI vision guesses as ground-truth taxonomy."
+  ],
+  "cases": [
+    {
+      "test_id": "IMG-01",
+      "category": "Relevant Match (Tier 3)",
+      "ts3020_ref": "ST-03, ST-08",
+      "role": "standard_outreach",
+      "query": "Asian Elephant Bandipur",
+      "filters": {},
+      "expected": "Returns SIM-02 (Tier 3 Public Cleared CC-BY 4.0) with attribution & working source link",
+      "actual": "ids=['SIM-02'], tier=TIER_3_PUBLIC_CLEARED, cleared=True",
+      "passed": true,
+      "detail": {
+        "matched_fields": [
+          "filename",
+          "species",
+          "location"
+        ]
+      }
+    },
+    {
+      "test_id": "IMG-02",
+      "category": "Relevant Match (Tier 2 Consent)",
+      "ts3020_ref": "ST-03, ST-05",
+      "role": "standard_outreach",
+      "query": "Kodagu classroom",
+      "filters": {},
+      "expected": "Returns SIM-06 (Tier 2 Donor/Outreach, consent VERIFIED, missing credit warning)",
+      "actual": "ids=['SIM-06'], tier=TIER_2_DONOR_GRANT, consent=VERIFIED",
+      "passed": true,
+      "detail": {
+        "human_check_note": "R-05/R-10 Human Check: Parental consent is marked VERIFIED [SIMULATED], but photographer credit is missing — confirm credit and consent archive before release."
+      }
+    },
+    {
+      "test_id": "IMG-03",
+      "category": "Rights Missing / Misplaced",
+      "ts3020_ref": "ST-04, ST-06",
+      "role": "standard_outreach",
+      "query": "Gaur",
+      "filters": {},
+      "expected": "Returns SIM-08 defaulted to Tier 1 Not Cleared, external blocked, auto-tag review flag true",
+      "actual": "ids=['SIM-08'], label=NOT CLEARED FOR EXTERNAL USE (Tier 1 Restricted), needs_review=True",
+      "passed": true,
+      "detail": {
+        "programme_state": "UNCLEAR"
+      }
+    },
+    {
+      "test_id": "IMG-04",
+      "category": "Raw Filename & Missing Metadata",
+      "ts3020_ref": "ST-04",
+      "role": "standard_outreach",
+      "query": "IMG_4471",
+      "filters": {},
+      "expected": "Returns SIM-01 with MISSING species/location/photographer and Tier 1 Not Cleared",
+      "actual": "ids=['SIM-01'], species=MISSING, cleared=False",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-05",
+      "category": "Minor Consent Lock (DPDP)",
+      "ts3020_ref": "ST-05",
+      "role": "standard_outreach",
+      "query": "WhatsApp",
+      "filters": {},
+      "expected": "Returns SIM-07 locked at Tier 1 with UNVERIFIED minor consent & UNCLEAR capture date",
+      "actual": "ids=['SIM-07'], consent=UNVERIFIED, date_state=UNCLEAR",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-06",
+      "category": "Filter Narrowing (Single)",
+      "ts3020_ref": "ST-04",
+      "role": "standard_outreach",
+      "query": "",
+      "filters": {
+        "location": "Bandipur"
+      },
+      "expected": "Returns SIM-02 (Tier 3) and SIM-03 (Tier 1 Field Document Photograph)",
+      "actual": "ids=['SIM-02', 'SIM-03']",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-07",
+      "category": "Filter Narrowing (Multi)",
+      "ts3020_ref": "ST-03",
+      "role": "standard_outreach",
+      "query": "",
+      "filters": {
+        "location": "Bandipur",
+        "usage_rights_tier": "TIER_3_PUBLIC_CLEARED"
+      },
+      "expected": "Narrows Bandipur results strictly to SIM-02 only",
+      "actual": "ids=['SIM-02']",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-08",
+      "category": "Missing-Metadata Audit Filter",
+      "ts3020_ref": "ST-04",
+      "role": "standard_outreach",
+      "query": "",
+      "filters": {
+        "species": "__MISSING_OR_UNCLEAR__"
+      },
+      "expected": "Returns the 4 authorized images lacking recorded species (SIM-01, SIM-03, SIM-06, SIM-07)",
+      "actual": "ids=['SIM-01', 'SIM-03', 'SIM-06', 'SIM-07']",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-09",
+      "category": "Strict Programme Field Filter",
+      "ts3020_ref": "ST-08",
+      "role": "standard_outreach",
+      "query": "",
+      "filters": {
+        "programme": "Wild Seve"
+      },
+      "expected": "Returns ONLY SIM-02 (SIM-01 & SIM-03 have programme=UNCLEAR, never assumed from folder)",
+      "actual": "ids=['SIM-02']",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-10",
+      "category": "Unmatched Query (Out-of-Sample)",
+      "ts3020_ref": "ST-04",
+      "role": "standard_outreach",
+      "query": "snow leopard",
+      "filters": {},
+      "expected": "Returns 0 results with explicit no_match_message",
+      "actual": "result_count=0, msg='No authorized sample images matched your query and filters. Try broadening your search words or clearing a filter.'",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-11",
+      "category": "Unmatched Multi-Word Precision",
+      "ts3020_ref": "ST-04",
+      "role": "standard_outreach",
+      "query": "Bandipur Gaur",
+      "filters": {},
+      "expected": "Returns 0 results (AND semantics prevent false partial match on Bandipur or Gaur alone)",
+      "actual": "result_count=0",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-12",
+      "category": "ACL Isolation (Outreach vs Camera Traps)",
+      "ts3020_ref": "ST-02",
+      "role": "standard_outreach",
+      "query": "Bengal Tiger",
+      "filters": {},
+      "expected": "Returns 0 results for standard_outreach (SIM-05 is restricted_research)",
+      "actual": "result_count=0, total_authorized=6",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-13",
+      "category": "ACL Authorized (Research Staff)",
+      "ts3020_ref": "ST-02, ST-03, ST-06",
+      "role": "research_staff",
+      "query": "Nagarahole",
+      "filters": {},
+      "expected": "Returns SIM-04 (IR, auto-tag review) and SIM-05 (ARR, Tier 1 Not Cleared) for research_staff",
+      "actual": "ids=['SIM-04', 'SIM-05'], all_blocked=True",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-14",
+      "category": "ACL Filter-Dropdown Non-Leakage",
+      "ts3020_ref": "ST-02",
+      "role": "standard_outreach",
+      "query": "GET /api/filters?role=standard_outreach",
+      "filters": {},
+      "expected": "Filter options & descriptions omit Bengal Tiger, NAG04, and 02_Camera_Traps_Nagarahole",
+      "actual": "HTTP 200, visible_images=6, restricted_terms_leaked=False",
+      "passed": true,
+      "detail": {
+        "filter_count": 9
+      }
+    },
+    {
+      "test_id": "IMG-15",
+      "category": "Per-Image Source Link Check (All 8 Images SIM-01..SIM-08)",
+      "ts3020_ref": "ST-01, ST-02, ST-08",
+      "role": "standard_outreach & research_staff",
+      "query": "Verify card source_link.href, HTTP status, ACL & SHA-256 on SIM-01..SIM-08 + traversal guard",
+      "filters": {},
+      "expected": "All 8 card links resolve HTTP 200 image/jpeg with exact disk SHA-256 for authorized roles; SIM-04/05 return 403 for outreach; ../.env=403",
+      "actual": "verified_8_of_8=8/8, outreach_403_on_SIM04_05=True, traversal=403",
+      "passed": true,
+      "detail": {
+        "checked_records": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-04",
+          "SIM-05",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08"
+        ]
+      }
+    },
+    {
+      "test_id": "IMG-16",
+      "category": "Live-Drive Link Switch Unit Test (Isolated Sandbox)",
+      "ts3020_ref": "ST-01, ST-08",
+      "role": "standard_outreach",
+      "query": "Populate original_drive_url on isolated temp DB copy (RFC 2606 .invalid fixture)",
+      "filters": {},
+      "expected": "Card automatically switches source_link.mode to LIVE_GOOGLE_DRIVE and renders direct Drive URL",
+      "actual": "mode=LIVE_GOOGLE_DRIVE, state=PRESENT, is_simulated_link=False",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-17",
+      "category": "Unavailable Field Guard",
+      "ts3020_ref": "ST-08",
+      "role": "standard_outreach",
+      "query": "",
+      "filters": {
+        "exact_gps_coordinates": "11.6,76.6"
+      },
+      "expected": "Unknown filter reported in unknown_filters_ignored (never fabricated or assumed)",
+      "actual": "unknown_filters_ignored=['exact_gps_coordinates'], result_count=6",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "test_id": "IMG-18",
+      "category": "Non-Destructive Read-Only Check",
+      "ts3020_ref": "ST-01",
+      "role": "all",
+      "query": "SHA-256 snapshot before vs after full test suite",
+      "filters": {},
+      "expected": "Zero files modified, moved, copied, or deleted under simulated_sample/",
+      "actual": "files_checked=18, identical=True",
+      "passed": true,
+      "detail": {}
+    }
+  ]
+}

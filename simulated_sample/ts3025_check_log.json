@@ -1,0 +1,319 @@
+{
+  "check_metadata": {
+    "task_ref": "TS3025",
+    "title": "Team X Refresh & Access-Boundary Verification Log ([SIMULATED])",
+    "team": "Team X (Public ID: 89)",
+    "cohort": "Find Anything CWS Has",
+    "executed_at_utc": "2026-12-14T11:54:14Z",
+    "execution_environment": "Isolated temporary sandbox copy of simulated_sample/",
+    "scope_notice": "All checks executed strictly on [SIMULATED] practice records and simulated roles. Live CWS Google Drive OAuth permissions were NOT tested because CWS Drive access and approved sample files remain pending."
+  },
+  "summary": {
+    "total_test_groups": 8,
+    "passed_test_groups": 8,
+    "failed_test_groups": 0,
+    "duplicates_created": 0,
+    "canonical_files_verified_untouched": 18,
+    "defects_fixed_in_ts3024": 3
+  },
+  "test_cases": [
+    {
+      "test_id": "TC-01",
+      "category": "Source Integrity",
+      "title": "Baseline 12-item source-to-index verification",
+      "expected": "12/12 records match disk SHA-256, 0 fake Drive URLs, 0 duplicate IDs or paths.",
+      "actual": "12/12 matched disk SHA-256; total_rows=12, distinct_ids=12, distinct_paths=12; all Drive URLs PENDING_DRIVE_ACCESS.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-02",
+      "category": "Unchanged Refresh",
+      "title": "Repeat refresh on 12 unchanged sample records",
+      "expected": "added=0, updated=0, unchanged=12, duplicates=0; existing index_updated_at timestamps preserved.",
+      "actual": "added=0, updated=0, unchanged=12, duplicates=0; all 12 index_updated_at timestamps unchanged.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-03",
+      "category": "New Record",
+      "title": "Add new simulated image SIM-13 with missing photographer & rights",
+      "expected": "added=1, total=13, duplicates=0; source link preserved, photographer=MISSING, rights fail-closed TIER_1_RESTRICTED.",
+      "actual": "added=1, total=13, duplicates=0; SIM-13 SHA-256 unchanged, photographer=MISSING, tier=TIER_1_RESTRICTED.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-04a",
+      "category": "Changed Document",
+      "title": "Modify SIM-14 markdown heading & source_date and refresh",
+      "expected": "updated=1, unchanged=13, duplicates=0; diffs log source_date, page_or_section, source_sha256; only SIM-14 timestamp updates.",
+      "actual": "updated=1, total=14, duplicates=0; diffs=['source_date', 'page_or_section', 'source_verification.file_size_bytes', 'source_verification.source_sha256']; only SIM-14 index_updated_at bumped.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-04b",
+      "category": "Changed Metadata",
+      "title": "Confirm SIM-13 photographer & CC-BY 4.0 rights and refresh",
+      "expected": "updated=1, total=14, duplicates=0; SIM-13 transitions TIER_1_RESTRICTED -> TIER_3_PUBLIC_CLEARED and photographer -> PRESENT.",
+      "actual": "updated=1, total=14, duplicates=0; tier=TIER_3_PUBLIC_CLEARED, photographer_state=PRESENT.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-05",
+      "category": "Duplicate Guard",
+      "title": "Repeat unchanged refresh + duplicate source-path collision block (SIM-99 -> SIM-01 path)",
+      "expected": "Unchanged re-run=0 changes; SIM-99 blocked with CONFLICT_DUPLICATE_SOURCE_PATH; 14 unique rows in SQLite.",
+      "actual": "Repeat run unchanged=14; SIM-99 blocked (CONFLICT_DUPLICATE_SOURCE_PATH); DB rows=14, distinct_paths=14.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-06",
+      "category": "Access & Safety Boundary",
+      "title": "Authorised [SIMULATED] ACL role isolation, unknown-ACL fail-closed (SIM-15), & DPDP Tier-3 override (SIM-16)",
+      "expected": "Baseline roles 9/11/12; SIM-15 fails closed to restricted_unverified (0 roles see it); SIM-16 locks at TIER_1_RESTRICTED despite Tier 3 label.",
+      "actual": "Baseline 9/11/12 verified (SIM-04/05/12 hidden from standard_outreach); SIM-15 invisible across all 3 roles; SIM-16 forced to TIER_1_RESTRICTED.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TC-07",
+      "category": "Non-Destructive Guard",
+      "title": "Canonical simulated_sample/ integrity verification",
+      "expected": "0 canonical files added, altered, moved, or deleted during TS3025 sandbox testing.",
+      "actual": "All 18 canonical files matched pre/post SHA-256 and byte sizes 100%.",
+      "status": "PASS"
+    }
+  ],
+  "acl_matrix_snapshot": {
+    "baseline_12_items": {
+      "standard_outreach": {
+        "allowed_acl_tiers": [
+          "standard_team"
+        ],
+        "visible_count": 9,
+        "visible_ids": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08",
+          "SIM-09",
+          "SIM-10",
+          "SIM-11"
+        ],
+        "fact_eligible_ids": [
+          "SIM-09",
+          "SIM-10"
+        ]
+      },
+      "research_staff": {
+        "allowed_acl_tiers": [
+          "standard_team",
+          "restricted_research"
+        ],
+        "visible_count": 11,
+        "visible_ids": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-04",
+          "SIM-05",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08",
+          "SIM-09",
+          "SIM-10",
+          "SIM-11"
+        ],
+        "fact_eligible_ids": [
+          "SIM-09",
+          "SIM-10"
+        ]
+      },
+      "executive": {
+        "allowed_acl_tiers": [
+          "standard_team",
+          "restricted_research",
+          "restricted_executive"
+        ],
+        "visible_count": 12,
+        "visible_ids": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-04",
+          "SIM-05",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08",
+          "SIM-09",
+          "SIM-10",
+          "SIM-11",
+          "SIM-12"
+        ],
+        "fact_eligible_ids": [
+          "SIM-09",
+          "SIM-10"
+        ]
+      },
+      "_db_totals": {
+        "total_rows": 12,
+        "distinct_ids": 12,
+        "distinct_paths": 12
+      }
+    },
+    "sandbox_16_items_with_unverified_sim15": {
+      "standard_outreach": {
+        "allowed_acl_tiers": [
+          "standard_team"
+        ],
+        "visible_count": 12,
+        "visible_ids": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08",
+          "SIM-09",
+          "SIM-10",
+          "SIM-11",
+          "SIM-13",
+          "SIM-14",
+          "SIM-16"
+        ],
+        "fact_eligible_ids": [
+          "SIM-09",
+          "SIM-10",
+          "SIM-14"
+        ]
+      },
+      "research_staff": {
+        "allowed_acl_tiers": [
+          "standard_team",
+          "restricted_research"
+        ],
+        "visible_count": 14,
+        "visible_ids": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-04",
+          "SIM-05",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08",
+          "SIM-09",
+          "SIM-10",
+          "SIM-11",
+          "SIM-13",
+          "SIM-14",
+          "SIM-16"
+        ],
+        "fact_eligible_ids": [
+          "SIM-09",
+          "SIM-10",
+          "SIM-14"
+        ]
+      },
+      "executive": {
+        "allowed_acl_tiers": [
+          "standard_team",
+          "restricted_research",
+          "restricted_executive"
+        ],
+        "visible_count": 15,
+        "visible_ids": [
+          "SIM-01",
+          "SIM-02",
+          "SIM-03",
+          "SIM-04",
+          "SIM-05",
+          "SIM-06",
+          "SIM-07",
+          "SIM-08",
+          "SIM-09",
+          "SIM-10",
+          "SIM-11",
+          "SIM-12",
+          "SIM-13",
+          "SIM-14",
+          "SIM-16"
+        ],
+        "fact_eligible_ids": [
+          "SIM-09",
+          "SIM-10",
+          "SIM-14"
+        ]
+      },
+      "_db_totals": {
+        "total_rows": 16,
+        "distinct_ids": 16,
+        "distinct_paths": 16
+      }
+    }
+  },
+  "ts3020_checklist_updates": [
+    {
+      "test_id": "ST-01",
+      "rule": "R-01",
+      "status": "PASS",
+      "note": "Pre/post SHA-256 identical; 0 files moved/copied across refresh runs."
+    },
+    {
+      "test_id": "ST-02",
+      "rule": "R-02",
+      "status": "PASS ([SIMULATED])",
+      "note": "SQLite role queries exclude SIM-04/05/12 from standard_outreach & SIM-15 from all roles; live Drive OAuth pending."
+    },
+    {
+      "test_id": "ST-04",
+      "rule": "R-04",
+      "status": "PASS",
+      "note": "Missing/unclear rights on SIM-01, SIM-03, SIM-04, SIM-07, SIM-08, SIM-13 (initial) fail-closed to TIER_1_RESTRICTED."
+    },
+    {
+      "test_id": "ST-05",
+      "rule": "R-03, R-05",
+      "status": "PASS",
+      "note": "SIM-07 and SIM-16 (even with Tier 3 claim) lock at TIER_1_RESTRICTED under DPDP Act 2023."
+    },
+    {
+      "test_id": "ST-08",
+      "rule": "R-11",
+      "status": "PASS",
+      "note": "All 12 baseline and 4 sandbox test records carry is_simulated=true and PENDING_DRIVE_ACCESS."
+    },
+    {
+      "test_id": "ST-03, ST-06, ST-07, ST-09, ST-10, ST-11, ST-12",
+      "rule": "R-03..R-10",
+      "status": "NOT TESTED",
+      "note": "Scheduled for Tasks 3-5 (image search UI, auto-tagging, fact lookup, refusal & review gates)."
+    }
+  ],
+  "defects_and_fixes": [
+    {
+      "defect_id": "D-01",
+      "found_in": "TS3023 build_sample_index.py",
+      "issue": "Unrecognized or generic 'locked' access strings could fall into standard/exec tiers instead of failing closed as unverified.",
+      "fix_applied": "TS3024 refresh_sample_index.py classify_access_and_acl() defaults blank/unrecognized/unverified boundaries to RESTRICTED_UNVERIFIED (acl_tier='restricted_unverified'), hidden from all role queries (verified in TC-06b)."
+    },
+    {
+      "defect_id": "D-02",
+      "found_in": "TS3023 build_sample_index.py",
+      "issue": "derive_usage_rights() checked DPDP minor consent inside Tier 2 branch but evaluated Tier 3 claims before checking minor_consent_status.",
+      "fix_applied": "TS3024 refresh_sample_index.py enforces DPDP Act 2023 lock BEFORE checking Tier 2 or Tier 3 claims whenever minor_consent_status is UNVERIFIED/UNCLEAR (verified in TC-06c)."
+    },
+    {
+      "defect_id": "D-03",
+      "found_in": "TS3023 initial full-rebuild workflow",
+      "issue": "Full rebuild replaced all SQLite rows and regenerated index_updated_at on unchanged items.",
+      "fix_applied": "TS3024 refresh_sample_index.py compares 23 non-timestamp fields, states, notes, EXIF, and SHA-256, preserving index_updated_at on UNCHANGED items and upserting only ADDED/UPDATED rows (verified in TC-02, TC-04a)."
+    }
+  ],
+  "remaining_limits_and_questions": [
+    "Live Google Drive OAuth 2.0 user-delegated ACL filtering has NOT been tested yet (no CWS Drive sample or credentials provided).",
+    "Automatic Drive webhook/incremental polling (Changes API) is simulated via local manifest + SHA-256 refresh until Drive access is granted.",
+    "Staff / CWS Question 1: Confirm exact CWS Google Drive folder hierarchy and which Drive permission groups map to Outreach vs. Research vs. Executive tiers.",
+    "Staff / CWS Question 2: Confirm whether photographer credits and parental consent records live inside file metadata/EXIF or an external sidecar spreadsheet."
+  ]
+}

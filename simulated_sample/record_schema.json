@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Team X CWS Prototype Index Record Format (TS3022)",
+  "cohort": "Find Anything CWS Has",
+  "team": "Team X (Public ID: 89)",
+  "milestone": "T89M4",
+  "defined_date": "2026-12-11",
+  "sample_basis": "simulated_sample/SIMULATED_MANIFEST.json (12 [SIMULATED] items; live CWS Drive sample pending)",
+  "value_state_conventions": {
+    "PRESENT": "Explicitly observed in file metadata, EXIF, document header, or structured filename; value stored as observed string/boolean.",
+    "MISSING": "Absent in the inspected sample; value stored as null with state='MISSING'. Never inferred or guessed.",
+    "UNCLEAR": "Ambiguous, undated, or only implied by parent folder name; value stored as null with state='UNCLEAR' and explanation in field_notes.",
+    "NOT_APPLICABLE": "Field does not apply to this asset type (e.g., species on a classroom photo, source_document on an image); value stored as null with state='NOT_APPLICABLE' and reason in field_notes.",
+    "PENDING_DRIVE_ACCESS": "Field requires live Google Drive API access or approved CWS sample (e.g., original_drive_url, google_drive_file_id, drive_acl_principals, page_or_section); value stored as null with state='PENDING_DRIVE_ACCESS'."
+  },
+  "fields": [
+    {
+      "name": "record_id",
+      "applies_to": "All",
+      "type": "string (unique ID, e.g. SIM-01)",
+      "source_in_sample": "Assigned sequentially in sample inventory (TS3017)",
+      "blank_or_unknown_rule": "Required; never null. Assigned at index ingestion."
+    },
+    {
+      "name": "is_simulated",
+      "applies_to": "All",
+      "type": "boolean (true | false)",
+      "source_in_sample": "Dataset provenance flag (true for all SIM_* practice items)",
+      "blank_or_unknown_rule": "Required; never null. Must be true until CWS permits real Drive files."
+    },
+    {
+      "name": "record_type",
+      "applies_to": "All",
+      "type": "enum ('image' | 'document')",
+      "source_in_sample": "Manifest category / file extension (.jpg vs .md)",
+      "blank_or_unknown_rule": "Required; inferred strictly from observed file format."
+    },
+    {
+      "name": "filename",
+      "applies_to": "All",
+      "type": "string",
+      "source_in_sample": "Exact observed filename in sample folder",
+      "blank_or_unknown_rule": "Required; stored verbatim without renaming originals."
+    },
+    {
+      "name": "folder_name",
+      "applies_to": "All",
+      "type": "string",
+      "source_in_sample": "Immediate parent folder name in sample tree",
+      "blank_or_unknown_rule": "Required; recorded as location context only (never copied into programme)."
+    },
+    {
+      "name": "local_simulated_path",
+      "applies_to": "All (Simulated)",
+      "type": "string | null",
+      "source_in_sample": "Relative path under simulated_sample/ (TS3017)",
+      "blank_or_unknown_rule": "null (state='NOT_APPLICABLE') once replaced by live Drive records."
+    },
+    {
+      "name": "original_drive_url",
+      "applies_to": "All",
+      "type": "string (URL) | null",
+      "source_in_sample": "Live Google Drive file webViewLink (unavailable in current sample; TS3018)",
+      "blank_or_unknown_rule": "null with original_drive_url_state='PENDING_DRIVE_ACCESS' until approved CWS Drive access is granted."
+    },
+    {
+      "name": "access_boundary",
+      "applies_to": "All",
+      "type": "string (Drive ACL tier)",
+      "source_in_sample": "Folder/file access classification in TS3017 & TS3018",
+      "blank_or_unknown_rule": "If unknown, default to 'RESTRICTED_UNVERIFIED' (fail-closed; never open by default)."
+    },
+    {
+      "name": "programme",
+      "applies_to": "All",
+      "type": "string | null",
+      "source_in_sample": "Explicit filename prefix or document header (Wild Seve, Wild Shaale, Institutional Administration)",
+      "blank_or_unknown_rule": "null with programme_state='UNCLEAR' when only implied by parent folder or mixed notes; never guessed."
+    },
+    {
+      "name": "index_updated_at",
+      "applies_to": "All",
+      "type": "string (ISO-8601 UTC timestamp)",
+      "source_in_sample": "Generated automatically during index build/refresh (TS3023/TS3024)",
+      "blank_or_unknown_rule": "Required; populated by indexing script on each add/refresh run."
+    },
+    {
+      "name": "asset_type",
+      "applies_to": "Image",
+      "type": "string",
+      "source_in_sample": "Image format / observed asset class (Photograph, Camera Trap Image (IR), Field Document Photograph, Event Photograph)",
+      "blank_or_unknown_rule": "If indistinguishable, store null with state='UNCLEAR'."
+    },
+    {
+      "name": "species",
+      "applies_to": "Image",
+      "type": "string | null",
+      "source_in_sample": "Explicit species tag in filename or verified caption",
+      "blank_or_unknown_rule": "null with state='MISSING' if untagged (e.g., SIM_IMG_4471.jpg, IR trap), or state='NOT_APPLICABLE' for receipt/classroom photos."
+    },
+    {
+      "name": "location",
+      "applies_to": "Image",
+      "type": "string | null",
+      "source_in_sample": "Explicit place name or station code in filename/metadata (e.g., Bandipur, Nagarahole NAG04, Kodagu)",
+      "blank_or_unknown_rule": "null with state='MISSING' when absent. GPS coordinates are not assumed or extracted unless permitted."
+    },
+    {
+      "name": "capture_date",
+      "applies_to": "Image",
+      "type": "string (YYYY-MM-DD) | null",
+      "source_in_sample": "Verified EXIF capture date or filename capture date",
+      "blank_or_unknown_rule": "null with state='MISSING' if absent, or state='UNCLEAR' if date is only a WhatsApp forward date."
+    },
+    {
+      "name": "photographer",
+      "applies_to": "Image",
+      "type": "string | null",
+      "source_in_sample": "Explicit EXIF Artist/Credit tag or filename credit",
+      "blank_or_unknown_rule": "null with state='MISSING' when absent or marked NoCredit; never guessed."
+    },
+    {
+      "name": "usage_rights_tier",
+      "applies_to": "Image",
+      "type": "enum ('TIER_1_RESTRICTED' | 'TIER_2_DONOR_GRANT' | 'TIER_3_PUBLIC_CLEARED')",
+      "source_in_sample": "TS3019 3-Tier Rights Engine mapped from explicit license & consent tags",
+      "blank_or_unknown_rule": "Missing or unclear rights MUST default to 'TIER_1_RESTRICTED' (Not Cleared for External Use)."
+    },
+    {
+      "name": "usage_rights_detail",
+      "applies_to": "Image",
+      "type": "string | null",
+      "source_in_sample": "Explicit license string (CC-BY 4.0, ARR) or restriction note in manifest",
+      "blank_or_unknown_rule": "null with state='MISSING' or 'UNCLEAR' when absent/ambiguous; UI displays 'Not Cleared for External Use'."
+    },
+    {
+      "name": "minor_consent_status",
+      "applies_to": "Image",
+      "type": "enum ('VERIFIED' | 'UNVERIFIED' | 'UNCLEAR' | 'NOT_APPLICABLE')",
+      "source_in_sample": "Explicit parental consent metadata for human/school photos (Wild Shaale)",
+      "blank_or_unknown_rule": "'NOT_APPLICABLE' for wildlife/document photos; 'UNVERIFIED' or 'UNCLEAR' locks image at Tier 1 under DPDP Act 2023."
+    },
+    {
+      "name": "auto_tags_needs_review",
+      "applies_to": "Image",
+      "type": "boolean | null",
+      "source_in_sample": "Set true whenever automated vision/OCR tags are generated with uncertain confidence (TS3019 R-06)",
+      "blank_or_unknown_rule": "null (not yet tagged) until automated tagging runs in Task 3; defaults to true when automated tags exist."
+    },
+    {
+      "name": "source_document",
+      "applies_to": "Document",
+      "type": "string",
+      "source_in_sample": "Document title/filename in 04_Approved_Facts_And_Drafts/",
+      "blank_or_unknown_rule": "Required for documents; null (state='NOT_APPLICABLE') for images."
+    },
+    {
+      "name": "source_date",
+      "applies_to": "Document",
+      "type": "string (YYYY-MM-DD) | null",
+      "source_in_sample": "Document header Source Date / citation date (e.g., 2024-08-01)",
+      "blank_or_unknown_rule": "null with state='UNCLEAR' for undated drafts (e.g., SIM_DRAFT_OutreachNotes_Unapproved.md)."
+    },
+    {
+      "name": "approval_status",
+      "applies_to": "Document",
+      "type": "enum ('APPROVED' | 'UNAPPROVED_DRAFT' | 'UNCLEAR_INTERNAL')",
+      "source_in_sample": "Document header Approval Status field",
+      "blank_or_unknown_rule": "'UNAPPROVED_DRAFT' or 'UNCLEAR_INTERNAL' when approval is missing/ambiguous."
+    },
+    {
+      "name": "eligible_for_fact_lookup",
+      "applies_to": "Document",
+      "type": "boolean",
+      "source_in_sample": "Derived strictly from approval_status == 'APPROVED' AND source_date != null AND access_boundary allows caller",
+      "blank_or_unknown_rule": "Must be false if approval_status, source_date, or permission clearance is missing/unclear."
+    },
+    {
+      "name": "page_or_section",
+      "applies_to": "Document",
+      "type": "string | null",
+      "source_in_sample": "Section heading in markdown practice files or PDF page number in live CWS reports",
+      "blank_or_unknown_rule": "Section heading for markdown docs; null with state='PENDING_DRIVE_ACCESS' for PDF page numbers until live PDFs are provided."
+    }
+  ],
+  "unavailable_or_not_assumed_fields": [
+    {
+      "field": "original_drive_url / google_drive_file_id",
+      "reason": "No live Google Drive folder or approved CWS sample has been provided yet; never fabricate Drive URLs or file IDs."
+    },
+    {
+      "field": "drive_acl_principals (per-user Drive email ACL list)",
+      "reason": "Requires live Google Drive OAuth 2.0 / Permissions API access; simulated records represent access boundaries at tier level only."
+    },
+    {
+      "field": "exact_gps_coordinates",
+      "reason": "Not present in the sample and potentially sensitive for camera-trap stations (e.g., NAG04); not assumed or extracted."
+    },
+    {
+      "field": "consent_form_file_id / consent_form_url",
+      "reason": "No signed parental consent PDFs exist in the sample; consent is represented only as status ('VERIFIED'/'UNVERIFIED'/'NOT_APPLICABLE')."
+    },
+    {
+      "field": "sidecar_spreadsheet_metadata",
+      "reason": "Not confirmed whether CWS stores photographer credits or rights in an external caption sheet; not assumed in this schema."
+    },
+    {
+      "field": "pdf_page_number (for live CWS annual reports)",
+      "reason": "Simulated fact summaries are markdown files; exact PDF page numbers remain PENDING_DRIVE_ACCESS until approved CWS PDFs are shared."
+    }
+  ]
+}
