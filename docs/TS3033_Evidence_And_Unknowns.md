@@ -10,14 +10,173 @@ Per **TS3033**, **TS3019 (`R-07`, `R-09`)**, and the **B09 Mentor Guide** (*"an 
 2. **`document_date`** — Valid recorded date (rejects empty values and placeholders: `missing`, `unclear`, `unknown`, `none`, `n/a`).
 3. **`original_link`** — Valid `https://` link back to the original document (`original_drive_url`).
 
+## Supported Fact Results (Source Document, Date & Original Link)
+
+| Fact ID | Programme & Supported Fact | Source Document | Document Date | Original Link |
+|---|---|---|---|---|
+| `SIM-09-F01` | **Wild Seve:** Over 35,000 compensation claims processed since 2015. | `SIM_APPROVED_WildSeve_PublicFacts_Summary.md` | `2024-08-01` | [Open SIM-09 in Drive](https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view) |
+| `SIM-09-F02` | **Wild Seve:** Over 17,000 families across 4,000+ settlements bordering protected reserves. | `SIM_APPROVED_WildSeve_PublicFacts_Summary.md` | `2024-08-01` | [Open SIM-09 in Drive](https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view) |
+| `SIM-09-F03` | **Wild Seve:** Focal reserves: Bandipur and Nagarahole, Karnataka. | `SIM_APPROVED_WildSeve_PublicFacts_Summary.md` | `2024-08-01` | [Open SIM-09 in Drive](https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view) |
+| `SIM-10-F01` | **Wild Shaale:** 500+ rural schools bordering protected areas. | `SIM_APPROVED_WildShaale_PublicFacts_Summary.md` | `2024-08-01` | [Open SIM-10 in Drive](https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view) |
+| `SIM-10-F02` | **Wild Shaale:** Conservation education fostering empathy and ecological literacy among children. | `SIM_APPROVED_WildShaale_PublicFacts_Summary.md` | `2024-08-01` | [Open SIM-10 in Drive](https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view) |
+| `SIM-10-F03` | **Wild Shaale:** External use of Wild Shaale classroom photography requires verified parental consent under India's DPDP Act, 2023. | `SIM_APPROVED_WildShaale_PublicFacts_Summary.md` | `2024-08-01` | [Open SIM-10 in Drive](https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view) |
+
+## Verbatim CLI / JSON Outputs
+
+### 1. Supported Query — Wild Seve Compensation Claims (`SIM-09`)
+```json
+{
+  "query": "How many Wild Seve compensation claims?",
+  "role": "standard_outreach",
+  "status": "SUPPORTED_APPROVED",
+  "refused": false,
+  "confidence": 0.99,
+  "refusal_threshold": 0.82,
+  "result_count": 1,
+  "results": [
+    {
+      "fact_id": "SIM-09-F01",
+      "record_id": "SIM-09",
+      "is_simulated": true,
+      "confidence": 0.99,
+      "evidence": {
+        "source_document": "SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
+        "document_date": "2024-08-01",
+        "original_link": "https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view",
+        "page_or_section": "Publicly Cited CWS Facts (from Team X Task 1 & IA1)",
+        "approval_status": "APPROVED",
+        "complete": true
+      },
+      "data_card": {
+        "1_metric_value": "Compensation Claims Facilitated: Over 35,000 compensation claims processed since 2015.",
+        "2_programme": "Wild Seve",
+        "3_approved_source_document": "SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
+        "4_page_or_section": "Publicly Cited CWS Facts (from Team X Task 1 & IA1)",
+        "5_source_date": "2024-08-01",
+        "6_original_link": {
+          "drive_url": "https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view",
+          "drive_link_state": "PRESENT",
+          "local_simulated_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
+          "href": "https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view",
+          "display_status": "https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view"
+        }
+      },
+      "approval_status": "APPROVED",
+      "human_review_required": true
+    }
+  ]
+}
+```
+
+### 2. Supported Query — Wild Shaale Rural Schools (`SIM-10`)
+```json
+{
+  "query": "How many rural schools in Wild Shaale?",
+  "role": "standard_outreach",
+  "status": "SUPPORTED_APPROVED",
+  "refused": false,
+  "confidence": 0.99,
+  "results": [
+    {
+      "fact_id": "SIM-10-F01",
+      "record_id": "SIM-10",
+      "evidence": {
+        "source_document": "SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
+        "document_date": "2024-08-01",
+        "original_link": "https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view",
+        "page_or_section": "Publicly Cited CWS Facts (from Team X Task 1 & IA1)",
+        "approval_status": "APPROVED",
+        "complete": true
+      },
+      "data_card": {
+        "1_metric_value": "Schools Reached: 500+ rural schools bordering protected areas.",
+        "2_programme": "Wild Shaale",
+        "3_approved_source_document": "SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
+        "5_source_date": "2024-08-01"
+      }
+    }
+  ]
+}
+```
+
+### 3. Unsupported Metric — Explicit `"I do not know"` (`Wild Shaale students`)
+```json
+{
+  "query": "How many Wild Shaale students?",
+  "role": "standard_outreach",
+  "status": "REFUSED_UNSUPPORTED",
+  "refused": true,
+  "confidence": 0.0,
+  "refusal_threshold": 0.82,
+  "answer": "I do not know — no approved source supports this answer.",
+  "refusal_reason": "No approved, authorized fact source supports the requested topic/entity (unapproved drafts and restricted files are strictly excluded per R-08/R-09).",
+  "results": []
+}
+```
+
+### 4. Unapproved Draft (`SIM-11`) — Explicit `"I do not know"`
+```json
+{
+  "query": "What is the Wild Surakshe outreach summary?",
+  "role": "standard_outreach",
+  "status": "REFUSED_UNSUPPORTED",
+  "refused": true,
+  "confidence": 0.0,
+  "refusal_threshold": 0.82,
+  "answer": "I do not know — no approved source supports this answer.",
+  "refusal_reason": "No approved, authorized fact source supports the requested topic/entity (unapproved drafts and restricted files are strictly excluded per R-08/R-09).",
+  "results": []
+}
+```
+
+### 5. Unsupported Year (`2026`) — Explicit `"I do not know"`
+```json
+{
+  "query": "How many Wild Seve compensation claims in 2026?",
+  "role": "standard_outreach",
+  "status": "REFUSED_LOW_CONFIDENCE",
+  "refused": true,
+  "confidence": 0.0,
+  "refusal_threshold": 0.82,
+  "answer": "I do not know — no approved source supports this answer.",
+  "refusal_reason": "No approved source met the 0.82 (82%) calibrated grounding threshold for this query. Per R-08/R-09, unapproved drafts and restricted files are excluded and no figure is guessed.",
+  "results": []
+}
+```
+
+### 6. Missing Required Evidence (Isolated Temp DB: `SIM-10.original_drive_url = NULL`)
+```json
+{
+  "query": "How many rural schools in Wild Shaale?",
+  "role": "standard_outreach",
+  "status": "REFUSED_MISSING_EVIDENCE",
+  "refused": true,
+  "confidence": 0.0,
+  "refusal_threshold": 0.82,
+  "answer": "I do not know — no approved source supports this answer.",
+  "missing_evidence_fields": [
+    "original_link"
+  ],
+  "refusal_reason": "Required evidence is missing (original_link). Per TS3033 and R-07/R-09, facts without a recorded source document, document date, and original link are refused rather than filling the gap.",
+  "results": []
+}
+```
+
+## Live Prototype UI Screenshots
+
+### Supported Fact Card with Evidence (`source_document`, `document_date`, `original_link`)
+![Supported Fact Evidence Card](screenshots/ui_ts3033_evidence_card.png)
+
+### Unsupported Metric Refusal (`"I do not know"` — `REFUSED_UNSUPPORTED`)
+![Unsupported Metric Refusal](screenshots/ui_ts3033_unknown_unsupported.png)
+
+### Missing Required Evidence Refusal (Isolated Temp DB — `REFUSED_MISSING_EVIDENCE`)
+![Missing Evidence Refusal](screenshots/ui_ts3033_missing_evidence_refusal.png)
+
 ## Fail-Closed `REFUSED_MISSING_EVIDENCE` Gate
 `CWSSearchEngine._missing_evidence_fields(doc)` validates all three fields in both `get_fact_sources()` and `search_facts()`:
 - Incomplete approved documents are marked `EXCLUDED` in the source registry (`source_document missing`, `source_date missing/unclear`, or `original_link missing`).
-- If a query matches an approved document at or above the calibrated `0.82` threshold, but any required evidence field is missing/invalid, the engine refuses with:
-  - `status: "REFUSED_MISSING_EVIDENCE"`
-  - `refused: true`
-  - `missing_evidence_fields: [...]`
-  - `answer: "I do not know — no approved source supports this answer."`
+- If a query matches an approved document at or above the calibrated `0.82` threshold, but any required evidence field is missing/invalid, the engine refuses with `REFUSED_MISSING_EVIDENCE` and `"I do not know — no approved source supports this answer."`.
 
 ## Two Defects Found & Fixed
 1. **Missing Original Link Fallback:** `_load_approved_fact_entries()` and Guard 3 previously checked `source_document`, `source_date`, and local path — allowing an approved document missing `original_drive_url` to still emit a fact. Fixed via `_missing_evidence_fields(doc)` and `REFUSED_MISSING_EVIDENCE` (`EVD-06`–`EVD-08`, `EVD-16`).
@@ -33,10 +192,21 @@ python3 cws_search_prototype.py --search-facts "How many Wild Shaale students?" 
 ```
 
 ## Verification Summary (`16 / 16 PASSED`)
-| Test ID | Category | Result |
-|---|---|---|
-| `EVD-01`–`EVD-05` | Complete 3-part evidence (`source_document`, `document_date`, `original_link`) across `SIM-09` & `SIM-10` | **PASS** |
-| `EVD-06`–`EVD-08` | Isolated temp-DB missing `source_date`, `source_document`, and `original_link` → `REFUSED_MISSING_EVIDENCE` | **PASS** |
-| `EVD-09`–`EVD-11` | Unsupported metrics & reserve (`Wild Shaale students`, `payout in rupees`, `Kaziranga`) → `REFUSED_UNSUPPORTED` | **PASS** |
-| `EVD-12`–`EVD-14` | Unsupported year (`2026`), unapproved draft (`SIM-11`), restricted memo (`SIM-12` both roles) → refused, zero leak | **PASS** |
-| `EVD-15`–`EVD-16` | Live HTTP `/api/facts/search` checks on real DB & isolated missing-link temp DB | **PASS** |
+| Test ID | Category | Query / Check | Result |
+|---|---|---|---|
+| `EVD-01` | Complete Evidence Display | `How many Wild Seve compensation claims?` (`SIM-09`, `2024-08-01`, Drive link) | **PASS** |
+| `EVD-02` | Complete Evidence Display | `Wild Seve families and settlements reached` (`SIM-09`, `2024-08-01`, Drive link) | **PASS** |
+| `EVD-03` | Complete Evidence Display | `Which focal reserves does Wild Seve cover?` (`SIM-09`, `2024-08-01`, Drive link) | **PASS** |
+| `EVD-04` | Complete Evidence Display | `How many rural schools in Wild Shaale?` (`SIM-10`, `2024-08-01`, Drive link) | **PASS** |
+| `EVD-05` | Complete Evidence Display | `Wild Shaale parental consent rule DPDP` (`SIM-10`, `2024-08-01`, Drive link) | **PASS** |
+| `EVD-06` | Missing Source Date (Temp DB) | `SIM-09.source_date = NULL` → `REFUSED_MISSING_EVIDENCE` | **PASS** |
+| `EVD-07` | Missing Source Document (Temp DB) | `SIM-09.source_document = NULL` → `REFUSED_MISSING_EVIDENCE` | **PASS** |
+| `EVD-08` | Missing Original Link (Temp DB) | `SIM-10.original_drive_url = NULL` → `REFUSED_MISSING_EVIDENCE` | **PASS** |
+| `EVD-09` | Unsupported Metric — Synonym Fix | `How many Wild Shaale students?` → `REFUSED_UNSUPPORTED` | **PASS** |
+| `EVD-10` | Unsupported Metric — Payout Currency | `What is the average Wild Seve compensation payout in rupees?` → `REFUSED_UNSUPPORTED` | **PASS** |
+| `EVD-11` | Unsupported Reserve / Location | `Does Wild Seve operate in Kaziranga?` → `REFUSED_UNSUPPORTED` | **PASS** |
+| `EVD-12` | Unsupported Year (`2026`) | `How many Wild Seve compensation claims in 2026?` → `REFUSED_LOW_CONFIDENCE` | **PASS** |
+| `EVD-13` | Unapproved Draft Excluded (`SIM-11`) | `What is the Wild Surakshe outreach summary?` → `REFUSED_UNSUPPORTED` | **PASS** |
+| `EVD-14` | Restricted File Refusal (`SIM-12` Both Roles) | `Executive internal administration memo details` → refused, zero leak | **PASS** |
+| `EVD-15` | Live HTTP API (Real DB) | `GET /api/facts/search` (Wild Seve claims + Wild Shaale students) | **PASS** |
+| `EVD-16` | Live HTTP API (Missing-Link Temp DB) | `GET /api/facts/search` (`SIM-10.original_drive_url = NULL`) → `REFUSED_MISSING_EVIDENCE` | **PASS** |
