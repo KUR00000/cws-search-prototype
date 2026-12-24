@@ -1,7 +1,7 @@
 {
   "task_ref": "TS3033",
   "title": "Team X Evidence Display & Unknown Handling Verification Log ([SIMULATED])",
-  "executed_at_utc": "2026-12-24T18:51:11Z",
+  "executed_at_utc": "2026-12-24T19:03:14Z",
   "dataset_status": "SIMULATED_PRACTICE_ONLY",
   "required_evidence_fields": [
     "source_document",
@@ -9,8 +9,8 @@
     "original_link"
   ],
   "refusal_message": "I do not know — no approved source supports this answer.",
-  "total_cases": 16,
-  "passed_cases": 16,
+  "total_cases": 18,
+  "passed_cases": 18,
   "failed_cases": 0,
   "all_passed": true,
   "cases": [
@@ -98,6 +98,32 @@
     {
       "test_id": "EVD-08",
       "category": "Missing Original Link (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many rural schools in Wild Shaale?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'original_link'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['original_link'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "original_link"
+      ]
+    },
+    {
+      "test_id": "EVD-17",
+      "category": "Invalid Non-ISO Source Date (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'source_date'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['source_date'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "source_date"
+      ]
+    },
+    {
+      "test_id": "EVD-18",
+      "category": "Invalid Local-Path Original Link (Temp DB)",
       "role": "standard_outreach",
       "query": "How many rural schools in Wild Shaale?",
       "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'original_link'",

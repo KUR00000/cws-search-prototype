@@ -15,4 +15,4 @@ Read-only Google Drive search overlay prototype built for the **Centre for Wildl
 - Queries **only** `APPROVED`, dated, link-complete, `eligible_for_fact_lookup=1`, caller-authorized documents (`SIM-09`, `SIM-10`); strictly excludes unapproved drafts (`SIM-11`) and restricted files (`SIM-12`).
 - Every returned fact carries both `data_card` (6 fields, `R-07`) and a mandatory 3-part `evidence` block (`source_document`, `document_date`, clickable `original_link`).
 - Missing required evidence fails closed with `REFUSED_MISSING_EVIDENCE` and `"I do not know — no approved source supports this answer."` (`TS3033`); unsupported metrics/years/entities (including `"Wild Shaale students"`) strictly refuse with zero gap-filling.
-- Verified `18/18` in `test_image_retrieval.py`, `12/12` in `test_fact_lookup.py`, and `16/16` in `test_fact_evidence_and_unknowns.py`.
+- Verified `18/18` in `test_image_retrieval.py`, `12/12` in `test_fact_lookup.py`, and `18/18` in `test_fact_evidence_and_unknowns.py`.

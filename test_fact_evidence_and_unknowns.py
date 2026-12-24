@@ -5,11 +5,13 @@ Verifies:
   - EVD-01..EVD-05: Every returned approved fact carries all 3 mandatory evidence
     fields (source document, document date, clickable original Drive link) in both
     `evidence` and `data_card`.
-  - EVD-06..EVD-08: Isolated missing-evidence fail-closed tests on temporary DB
-    copies (never mutates simulated_sample/sample_index.db):
-      * Missing `source_date`     -> REFUSED_MISSING_EVIDENCE ("I do not know")
-      * Missing `source_document` -> REFUSED_MISSING_EVIDENCE ("I do not know")
-      * Missing `original_link`   -> REFUSED_MISSING_EVIDENCE ("I do not know")
+  - EVD-06..EVD-08, EVD-17..EVD-18: Isolated missing/invalid-evidence fail-closed tests
+    on temporary DB copies (never mutates simulated_sample/sample_index.db):
+      * Missing `source_date`                -> REFUSED_MISSING_EVIDENCE ("I do not know")
+      * Missing `source_document`            -> REFUSED_MISSING_EVIDENCE ("I do not know")
+      * Missing `original_link`              -> REFUSED_MISSING_EVIDENCE ("I do not know")
+      * Invalid non-ISO `source_date='TBD'`  -> REFUSED_MISSING_EVIDENCE ("I do not know")
+      * Invalid local-path `original_link`   -> REFUSED_MISSING_EVIDENCE ("I do not know")
   - EVD-09..EVD-14: Unsupported / unknown queries (including former "Wild Shaale
     students" synonym gap-filling bug, payout in rupees, unsupported reserve,
     unsupported year 2026, unapproved draft SIM-11, restricted memo SIM-12 across
@@ -56,6 +58,8 @@ def check_evidence_complete(card, expected_date="2024-08-01", expected_doc=None)
     link_ok = (
         link.startswith("https://drive.google.com/file/d/")
         and link == str(dc_link.get("drive_url") or "")
+        and link == str(dc_link.get("href") or "")
+        and link == str(dc_link.get("display_status") or "")
         and dc_link.get("drive_link_state") == "PRESENT"
     )
     return doc_ok and date_ok and link_ok and ev.get("complete") is True
@@ -206,6 +210,20 @@ def run_suite():
                 "EVD-08",
                 "Missing Original Link (Temp DB)",
                 "UPDATE index_records SET original_drive_url = NULL WHERE record_id = 'SIM-10'",
+                "How many rural schools in Wild Shaale?",
+                "original_link",
+            ),
+            (
+                "EVD-17",
+                "Invalid Non-ISO Source Date (Temp DB)",
+                "UPDATE index_records SET source_date = 'TBD' WHERE record_id = 'SIM-09'",
+                "How many Wild Seve compensation claims?",
+                "source_date",
+            ),
+            (
+                "EVD-18",
+                "Invalid Local-Path Original Link (Temp DB)",
+                "UPDATE index_records SET original_drive_url = '/files/local_fallback.md' WHERE record_id = 'SIM-10'",
                 "How many rural schools in Wild Shaale?",
                 "original_link",
             ),

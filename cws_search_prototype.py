@@ -667,16 +667,47 @@ class CWSSearchEngine:
     def _missing_evidence_fields(doc):
         """Return list of missing/invalid mandatory evidence fields for TS3033 (R-07/R-09)."""
         missing = []
+        field_states = doc.get("field_states") or {}
         src_doc = str(doc.get("source_document") or "").strip()
-        if not src_doc:
+        if (
+            not src_doc
+            or src_doc.lower() in {"missing", "unclear", "unknown", "none", "n/a"}
+            or field_states.get("source_document") in {"MISSING", "UNCLEAR"}
+        ):
             missing.append("source_document")
         src_date = str(doc.get("source_date") or "").strip()
-        if not src_date or src_date.lower() in {"missing", "unclear", "unknown", "none", "n/a"}:
+        if (
+            not re.fullmatch(r"\d{4}-\d{2}-\d{2}", src_date)
+            or field_states.get("source_date") in {"MISSING", "UNCLEAR"}
+        ):
             missing.append("source_date")
         orig_link = str(doc.get("original_drive_url") or "").strip()
-        if not orig_link or not orig_link.startswith("https://"):
+        if (
+            not re.fullmatch(r"https://[^\s/$.?#].[^\s]*", orig_link)
+            or field_states.get("original_drive_url") in {"MISSING", "UNCLEAR", "PENDING_DRIVE_ACCESS"}
+        ):
             missing.append("original_link")
         return missing
+
+    @staticmethod
+    def _validate_returned_fact_card(card):
+        """Defense-in-depth post-condition ensuring every returned fact carries all 3 evidence fields."""
+        ev = card.get("evidence") or {}
+        dc = card.get("data_card") or {}
+        dc_link = dc.get("6_original_link") or {}
+        src_doc = str(ev.get("source_document") or "").strip()
+        src_date = str(ev.get("document_date") or "").strip()
+        orig_link = str(ev.get("original_link") or "").strip()
+        return (
+            ev.get("complete") is True
+            and bool(src_doc)
+            and src_doc == str(dc.get("3_approved_source_document") or "").strip()
+            and bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", src_date))
+            and src_date == str(dc.get("5_source_date") or "").strip()
+            and bool(re.fullmatch(r"https://[^\s/$.?#].[^\s]*", orig_link))
+            and orig_link == str(dc_link.get("drive_url") or "").strip()
+            and orig_link == str(dc_link.get("href") or "").strip()
+        )
 
     def get_fact_sources(self, role="standard_outreach", include_excluded_audit=False):
         """Return approved fact sources visible to caller_role.
@@ -865,11 +896,7 @@ class CWSSearchEngine:
                         "drive_link_state": doc["field_states"].get("original_drive_url", "PENDING_DRIVE_ACCESS"),
                         "local_simulated_path": rel_path,
                         "missing_evidence_fields": list(missing_evidence_fields),
-                        "source_href": (
-                            doc["original_drive_url"]
-                            if doc.get("original_drive_url")
-                            else f"/files/{urllib.parse.quote(rel_path.lstrip('/'))}?role={urllib.parse.quote(role)}"
-                        ),
+                        "source_href": doc.get("original_drive_url") or None,
                     }
                 )
         return facts
@@ -1101,12 +1128,8 @@ class CWSSearchEngine:
                             "drive_url": fact["original_drive_url"],
                             "drive_link_state": fact["drive_link_state"],
                             "local_simulated_path": fact["local_simulated_path"],
-                            "href": fact["source_href"],
-                            "display_status": (
-                                fact["original_drive_url"]
-                                if fact["original_drive_url"]
-                                else f"Pending approved CWS Drive URL (simulated copy: {fact['local_simulated_path']})"
-                            ),
+                            "href": fact["original_drive_url"],
+                            "display_status": fact["original_drive_url"],
                         },
                     },
                     "approval_status": fact["approval_status"],
@@ -1119,6 +1142,25 @@ class CWSSearchEngine:
                     ),
                 }
             )
+
+        cards = [c for c in cards if self._validate_returned_fact_card(c)]
+        if not cards:
+            return {
+                "query": query_str,
+                "role": role,
+                "allowed_acl_tiers": list(allowed),
+                "status": "REFUSED_MISSING_EVIDENCE",
+                "refused": True,
+                "confidence": 0.0,
+                "refusal_threshold": REFUSAL_THRESHOLD,
+                "answer": REFUSAL_MESSAGE,
+                "missing_evidence_fields": ["evidence_validation_failed"],
+                "refusal_reason": (
+                    "Returned fact failed post-condition evidence validation "
+                    "(source document, ISO document date, and original https:// link required)."
+                ),
+                "results": [],
+            }
 
         return {
             "query": query_str,
@@ -1832,7 +1874,24 @@ async function runFactSearch() {
   }
 
   box.innerHTML = data.results.map(item => {
-    const dc = item.data_card;
+    const ev = item.evidence || {};
+    const dc = item.data_card || {};
+    const hasAllEvidence = Boolean(
+      ev.source_document &&
+      /^\\d{4}-\\d{2}-\\d{2}$/.test(ev.document_date || "") &&
+      /^https:\\/\\/[^\\s/$.?#].[^\\s]*$/.test(ev.original_link || "")
+    );
+    if (!hasAllEvidence) {
+      return `
+        <div class="refusal-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+            <h3 style="margin:0;">I do not know — no approved source supports this answer.</h3>
+            <span class="pill pill-missing">REFUSED_MISSING_EVIDENCE</span>
+          </div>
+          <p style="margin:4px 0;">Client-side evidence guard blocked an incomplete fact card (source document, ISO date, and original https:// link required).</p>
+        </div>
+      `;
+    }
     return `
       <article class="data-card">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:6px;">
@@ -1846,10 +1905,10 @@ async function runFactSearch() {
         <div class="dc-grid">
           <div class="dc-field"><span class="lbl">1. Metric Value</span>${esc(dc["1_metric_value"])}</div>
           <div class="dc-field"><span class="lbl">2. Programme</span>${esc(dc["2_programme"])}</div>
-          <div class="dc-field"><span class="lbl">3. Approved Source Document</span><code>${esc(dc["3_approved_source_document"])}</code></div>
-          <div class="dc-field"><span class="lbl">4. Page / Section</span>${esc(dc["4_page_or_section"])}</div>
-          <div class="dc-field"><span class="lbl">5. Source Date &amp; Approval</span>${esc(dc["5_source_date"])} · ${esc(item.approval_detail)}</div>
-          <div class="dc-field"><span class="lbl">6. Original Source Link (R-01)</span><a href="${esc(dc["6_original_link"].href)}" target="_blank" rel="noopener">Open Original Document &#8599;</a><div style="font-size:11px; color:#4b5d52; margin-top:2px; word-break:break-all;">${esc(dc["6_original_link"].display_status)}</div></div>
+          <div class="dc-field"><span class="lbl">3. Approved Source Document</span><code>${esc(ev.source_document)}</code></div>
+          <div class="dc-field"><span class="lbl">4. Page / Section</span>${esc(ev.page_or_section || dc["4_page_or_section"])}</div>
+          <div class="dc-field"><span class="lbl">5. Source Date &amp; Approval</span>${esc(ev.document_date)} · ${esc(item.approval_detail)}</div>
+          <div class="dc-field"><span class="lbl">6. Original Source Link (R-01)</span><a href="${esc(ev.original_link)}" target="_blank" rel="noopener">Open Original Document &#8599;</a><div style="font-size:11px; color:#4b5d52; margin-top:2px; word-break:break-all;">${esc(ev.original_link)}</div></div>
         </div>
         <div class="human-gate-bar"><strong>Mandatory Human Check (R-10):</strong> ${esc(item.human_review_note)}</div>
       </article>
@@ -2120,13 +2179,16 @@ def main():
             print(f"Fact Search [{args.role}] q={args.search_facts!r} -> {res['status']}")
             if res.get("refused"):
                 print(f"  REFUSED: {res['answer']}")
+                if res.get("missing_evidence_fields"):
+                    print(f"  Missing: {', '.join(res['missing_evidence_fields'])}")
                 print(f"  Reason:  {res.get('refusal_reason')}")
             else:
                 for c in res["results"]:
                     dc = c["data_card"]
+                    ev = c["evidence"]
                     print(f"  - [{c['confidence']:.2f}] {dc['1_metric_value']}")
-                    print(f"    Source: {dc['3_approved_source_document']} | Date: {dc['5_source_date']} | Section: {dc['4_page_or_section']}")
-                    print(f"    Link:   {dc['6_original_link']['display_status']}")
+                    print(f"    Source Document: {ev['source_document']} | Document Date: {ev['document_date']} | Section: {ev['page_or_section']}")
+                    print(f"    Original Link:   {ev['original_link']}")
         return
 
     # Default: print summary & usage
