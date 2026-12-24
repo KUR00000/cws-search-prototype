@@ -57,7 +57,8 @@ def run_suite():
             and bool(dc.get("4_page_or_section"))
             and bool(dc.get("5_source_date"))
             and bool(link.get("local_simulated_path"))
-            and link.get("drive_link_state") == "PENDING_DRIVE_ACCESS"
+            and link.get("drive_link_state") == "PRESENT"
+            and str(link.get("drive_url", "")).startswith("https://drive.google.com/file/d/")
             and card.get("approval_status") == "APPROVED"
             and card.get("human_review_required") is True
         )

@@ -7,10 +7,10 @@
     "milestone": "T89M4",
     "schema_version": "1.0.0",
     "dataset_status": "SIMULATED_PRACTICE_ONLY",
-    "live_drive_status": "Blocked — Pending approved CWS Drive access",
+    "live_drive_status": "Team X [SIMULATED] Practice Google Drive Active (not CWS internal live Drive)",
     "disclaimer": "All 12 items are [SIMULATED] practice records created on 2026-12-11 because no approved CWS Drive sample was provided. Uses only Team X Task 1 / IA1 public programme context with zero invented personal names, budgets, or fake Drive URLs.",
     "built_at_utc": "2026-12-14T08:39:08Z",
-    "last_refreshed_at_utc": "2026-12-19T05:02:09Z",
+    "last_refreshed_at_utc": "2026-12-19T09:50:11Z",
     "non_destructive_check_passed": true,
     "sample_files_snapshotted": 12
   },
@@ -46,8 +46,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "TIER_1_RESTRICTED",
       "source_link": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4471.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1sF07J5_F2Dhz-HmXar1YnLCEmPOiDn4H/view)"
     },
     {
       "record_id": "SIM-02",
@@ -57,8 +57,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "TIER_3_PUBLIC_CLEARED",
       "source_link": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_3_PUBLIC_CLEARED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_3_PUBLIC_CLEARED; linked to original Google Drive item (https://drive.google.com/file/d/1ZffR_pUBpzhVqVeANZFkWObyTss8MjdL/view)"
     },
     {
       "record_id": "SIM-03",
@@ -68,8 +68,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "TIER_1_RESTRICTED",
       "source_link": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1ferTeY40ommJAA7SjHTzI-TJ1A1gboRg/view)"
     },
     {
       "record_id": "SIM-04",
@@ -79,8 +79,8 @@
       "acl_tier": "restricted_research",
       "usage_rights_or_eligibility": "TIER_1_RESTRICTED",
       "source_link": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1upVCQJzkRC09zsjREOkLpvd7v4Rc9Dc7/view)"
     },
     {
       "record_id": "SIM-05",
@@ -90,8 +90,8 @@
       "acl_tier": "restricted_research",
       "usage_rights_or_eligibility": "TIER_1_RESTRICTED",
       "source_link": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/11pETlox3tzmG_1Znpps3xz9NBzaGoNr-/view)"
     },
     {
       "record_id": "SIM-06",
@@ -101,8 +101,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "TIER_2_DONOR_GRANT",
       "source_link": "simulated_sample/03_Wild_Shaale_Schools/SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_2_DONOR_GRANT; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_2_DONOR_GRANT; linked to original Google Drive item (https://drive.google.com/file/d/1Sgz1iXXUeBUoAsVAm_TjtySVcbjfzSZK/view)"
     },
     {
       "record_id": "SIM-07",
@@ -112,8 +112,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "TIER_1_RESTRICTED",
       "source_link": "simulated_sample/03_Wild_Shaale_Schools/SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1PGNwkUjmKlBpXmkvJHw02cACDan9SG6h/view)"
     },
     {
       "record_id": "SIM-08",
@@ -123,8 +123,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "TIER_1_RESTRICTED",
       "source_link": "simulated_sample/03_Wild_Shaale_Schools/SIM_IMG_4476_Gaur_NoCredit.jpg",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1l1014qAqcQ-NJBg81m6ljl4hipXh_wia/view)"
     },
     {
       "record_id": "SIM-09",
@@ -134,8 +134,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "eligible_for_fact_lookup=True (APPROVED)",
       "source_link": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed and eligible for cited fact lookup"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed and eligible for cited fact lookup; linked to original Google Drive item (https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view)"
     },
     {
       "record_id": "SIM-10",
@@ -145,8 +145,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "eligible_for_fact_lookup=True (APPROVED)",
       "source_link": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed and eligible for cited fact lookup"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed and eligible for cited fact lookup; linked to original Google Drive item (https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view)"
     },
     {
       "record_id": "SIM-11",
@@ -156,8 +156,8 @@
       "acl_tier": "standard_team",
       "usage_rights_or_eligibility": "eligible_for_fact_lookup=False (UNAPPROVED_DRAFT)",
       "source_link": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_DRAFT_OutreachNotes_Unapproved.md",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed as non-eligible (UNAPPROVED_DRAFT, acl=standard_team); excluded from fact answers"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed as non-eligible (UNAPPROVED_DRAFT, acl=standard_team); excluded from fact answers; Drive link (https://drive.google.com/file/d/11XbA3FHYg3WDv2PpRGgHUngP9ghEOAre/view)"
     },
     {
       "record_id": "SIM-12",
@@ -167,8 +167,8 @@
       "acl_tier": "restricted_executive",
       "usage_rights_or_eligibility": "eligible_for_fact_lookup=False (UNCLEAR_INTERNAL)",
       "source_link": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_RESTRICTED_InternalAdmin_ExecOnly.md",
-      "drive_link_state": "PENDING_DRIVE_ACCESS",
-      "reason_or_note": "Indexed as non-eligible (UNCLEAR_INTERNAL, acl=restricted_executive); excluded from fact answers"
+      "drive_link_state": "PRESENT",
+      "reason_or_note": "Indexed as non-eligible (UNCLEAR_INTERNAL, acl=restricted_executive); excluded from fact answers; Drive link (https://drive.google.com/file/d/1vvy2owRSMuVsO9hZtojherJ5L8LAv4xP/view)"
     }
   ],
   "safety_rule_checks": [
@@ -302,10 +302,10 @@
     }
   },
   "last_refresh_summary": {
-    "run_at_utc": "2026-12-19T05:02:09Z",
+    "run_at_utc": "2026-12-19T09:50:11Z",
     "added_count": 0,
-    "updated_count": 8,
-    "unchanged_count": 4,
+    "updated_count": 12,
+    "unchanged_count": 0,
     "conflict_count": 0,
     "skipped_missing_count": 0,
     "stale_count": 0,
@@ -320,10 +320,10 @@
       "filename": "SIM_IMG_4471.jpg",
       "folder_name": "01_Field_Photos_Wild_Seve",
       "local_simulated_path": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4471.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1sF07J5_F2Dhz-HmXar1YnLCEmPOiDn4H/view",
       "access_boundary": "Standard Team Access (Tier 1 Restricted by default — rights missing)",
       "programme": null,
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Photograph",
       "species": null,
       "location": null,
@@ -362,7 +362,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Folder-inferred only (Wild Seve); not in file metadata",
@@ -377,7 +377,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -389,7 +389,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1sF07J5_F2Dhz-HmXar1YnLCEmPOiDn4H/view)"
       }
     },
     {
@@ -399,10 +399,10 @@
       "filename": "SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
       "folder_name": "01_Field_Photos_Wild_Seve",
       "local_simulated_path": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1ZffR_pUBpzhVqVeANZFkWObyTss8MjdL/view",
       "access_boundary": "Standard Team Access (Tier 3 Public Cleared with Credit)",
       "programme": "Wild Seve",
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Photograph",
       "species": "Asian Elephant (Elephas maximus)",
       "location": "Bandipur",
@@ -441,7 +441,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "minor_consent_status": "N/A — wildlife subject, no minors",
@@ -451,7 +451,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -464,7 +464,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_3_PUBLIC_CLEARED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_3_PUBLIC_CLEARED; linked to original Google Drive item (https://drive.google.com/file/d/1ZffR_pUBpzhVqVeANZFkWObyTss8MjdL/view)"
       }
     },
     {
@@ -474,10 +474,10 @@
       "filename": "SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
       "folder_name": "01_Field_Photos_Wild_Seve",
       "local_simulated_path": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1ferTeY40ommJAA7SjHTzI-TJ1A1gboRg/view",
       "access_boundary": "Standard Team Access (Tier 1 Restricted — Internal Only)",
       "programme": null,
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Field Document Photograph",
       "species": null,
       "location": "Bandipur",
@@ -516,7 +516,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Folder-inferred only (Wild Seve); not explicitly stamped in file metadata",
@@ -531,7 +531,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -541,7 +541,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1ferTeY40ommJAA7SjHTzI-TJ1A1gboRg/view)"
       }
     },
     {
@@ -551,10 +551,10 @@
       "filename": "SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
       "folder_name": "02_Camera_Traps_Nagarahole",
       "local_simulated_path": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1upVCQJzkRC09zsjREOkLpvd7v4Rc9Dc7/view",
       "access_boundary": "Restricted / Research Sensitive (Tier 1)",
       "programme": null,
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Camera Trap Image (IR)",
       "species": null,
       "location": "Nagarahole (station code NAG04)",
@@ -593,7 +593,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Research vs. conflict monitoring not stated",
@@ -607,7 +607,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -619,7 +619,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "restricted_research",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1upVCQJzkRC09zsjREOkLpvd7v4Rc9Dc7/view)"
       }
     },
     {
@@ -629,10 +629,10 @@
       "filename": "SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
       "folder_name": "02_Camera_Traps_Nagarahole",
       "local_simulated_path": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/11pETlox3tzmG_1Znpps3xz9NBzaGoNr-/view",
       "access_boundary": "Restricted / Research Sensitive (Tier 1 — ARR)",
       "programme": null,
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Camera Trap Image",
       "species": "Bengal Tiger (Panthera tigris)",
       "location": "Nagarahole (station code NAG04)",
@@ -671,7 +671,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Not stated in file metadata",
@@ -683,7 +683,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -695,7 +695,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "restricted_research",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/11pETlox3tzmG_1Znpps3xz9NBzaGoNr-/view)"
       }
     },
     {
@@ -705,10 +705,10 @@
       "filename": "SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
       "folder_name": "03_Wild_Shaale_Schools",
       "local_simulated_path": "simulated_sample/03_Wild_Shaale_Schools/SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1Sgz1iXXUeBUoAsVAm_TjtySVcbjfzSZK/view",
       "access_boundary": "Standard Team Access (Tier 2 — Donor/Outreach Cleared)",
       "programme": "Wild Shaale",
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Event Photograph",
       "species": null,
       "location": "Kodagu",
@@ -747,7 +747,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "species": "N/A — classroom activity, no wildlife",
@@ -758,7 +758,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -770,7 +770,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_2_DONOR_GRANT; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_2_DONOR_GRANT; linked to original Google Drive item (https://drive.google.com/file/d/1Sgz1iXXUeBUoAsVAm_TjtySVcbjfzSZK/view)"
       }
     },
     {
@@ -780,10 +780,10 @@
       "filename": "SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
       "folder_name": "03_Wild_Shaale_Schools",
       "local_simulated_path": "simulated_sample/03_Wild_Shaale_Schools/SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1PGNwkUjmKlBpXmkvJHw02cACDan9SG6h/view",
       "access_boundary": "Locked — Tier 1 Restricted (Minor Consent Unverified)",
       "programme": null,
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Photograph",
       "species": null,
       "location": null,
@@ -822,7 +822,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Folder-inferred only (Wild Shaale); unconfirmed inside file",
@@ -838,7 +838,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -848,7 +848,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1PGNwkUjmKlBpXmkvJHw02cACDan9SG6h/view)"
       }
     },
     {
@@ -858,10 +858,10 @@
       "filename": "SIM_IMG_4476_Gaur_NoCredit.jpg",
       "folder_name": "03_Wild_Shaale_Schools",
       "local_simulated_path": "simulated_sample/03_Wild_Shaale_Schools/SIM_IMG_4476_Gaur_NoCredit.jpg",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1l1014qAqcQ-NJBg81m6ljl4hipXh_wia/view",
       "access_boundary": "Standard Team Access (Tier 1 — Not Cleared for External Use)",
       "programme": null,
-      "index_updated_at": "2026-12-19T05:02:09Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": "Photograph",
       "species": "Gaur (Bos gaurus)",
       "location": null,
@@ -900,7 +900,7 @@
         "local_simulated_path": "PRESENT",
         "index_updated_at": "PRESENT",
         "access_boundary": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS"
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Misplaced in Wild Shaale folder; subject is wildlife (Gaur)",
@@ -915,7 +915,7 @@
         "approval_status": "Document-only field; not applicable to image records",
         "eligible_for_fact_lookup": "Document-only field; not applicable to image records",
         "page_or_section": "Document-only field; not applicable to image records",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample"
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -925,7 +925,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked via local_simulated_path (live Drive URL pending)"
+        "disposition_note": "Indexed with TIER_1_RESTRICTED; linked to original Google Drive item (https://drive.google.com/file/d/1l1014qAqcQ-NJBg81m6ljl4hipXh_wia/view)"
       }
     },
     {
@@ -935,10 +935,10 @@
       "filename": "SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
       "folder_name": "04_Approved_Facts_And_Drafts",
       "local_simulated_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view",
       "access_boundary": "Standard Team Access",
       "programme": "Wild Seve",
-      "index_updated_at": "2026-12-14T08:39:08Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": null,
       "species": null,
       "location": null,
@@ -960,15 +960,6 @@
         "approval_status": "PRESENT",
         "eligible_for_fact_lookup": "PRESENT",
         "page_or_section": "PRESENT",
-        "record_id": "PRESENT",
-        "is_simulated": "PRESENT",
-        "record_type": "PRESENT",
-        "filename": "PRESENT",
-        "folder_name": "PRESENT",
-        "local_simulated_path": "PRESENT",
-        "access_boundary": "PRESENT",
-        "index_updated_at": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS",
         "asset_type": "NOT_APPLICABLE",
         "species": "NOT_APPLICABLE",
         "location": "NOT_APPLICABLE",
@@ -977,10 +968,18 @@
         "usage_rights_tier": "NOT_APPLICABLE",
         "usage_rights_detail": "NOT_APPLICABLE",
         "minor_consent_status": "NOT_APPLICABLE",
-        "auto_tags_needs_review": "NOT_APPLICABLE"
+        "auto_tags_needs_review": "NOT_APPLICABLE",
+        "record_id": "PRESENT",
+        "is_simulated": "PRESENT",
+        "record_type": "PRESENT",
+        "filename": "PRESENT",
+        "folder_name": "PRESENT",
+        "local_simulated_path": "PRESENT",
+        "index_updated_at": "PRESENT",
+        "access_boundary": "PRESENT",
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample",
         "asset_type": "Image-only field; not applicable to document records",
         "species": "Image-only field; not applicable to document records",
         "location": "Image-only field; not applicable to document records",
@@ -989,7 +988,8 @@
         "usage_rights_tier": "Image-only field; not applicable to document records",
         "usage_rights_detail": "Image-only field; not applicable to document records",
         "minor_consent_status": "Image-only field; not applicable to document records",
-        "auto_tags_needs_review": "Image-only field; not applicable to document records"
+        "auto_tags_needs_review": "Image-only field; not applicable to document records",
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -999,7 +999,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed and eligible for cited fact lookup"
+        "disposition_note": "Indexed and eligible for cited fact lookup; linked to original Google Drive item (https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view)"
       }
     },
     {
@@ -1009,10 +1009,10 @@
       "filename": "SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
       "folder_name": "04_Approved_Facts_And_Drafts",
       "local_simulated_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view",
       "access_boundary": "Standard Team Access",
       "programme": "Wild Shaale",
-      "index_updated_at": "2026-12-14T08:39:08Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": null,
       "species": null,
       "location": null,
@@ -1034,15 +1034,6 @@
         "approval_status": "PRESENT",
         "eligible_for_fact_lookup": "PRESENT",
         "page_or_section": "PRESENT",
-        "record_id": "PRESENT",
-        "is_simulated": "PRESENT",
-        "record_type": "PRESENT",
-        "filename": "PRESENT",
-        "folder_name": "PRESENT",
-        "local_simulated_path": "PRESENT",
-        "access_boundary": "PRESENT",
-        "index_updated_at": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS",
         "asset_type": "NOT_APPLICABLE",
         "species": "NOT_APPLICABLE",
         "location": "NOT_APPLICABLE",
@@ -1051,10 +1042,18 @@
         "usage_rights_tier": "NOT_APPLICABLE",
         "usage_rights_detail": "NOT_APPLICABLE",
         "minor_consent_status": "NOT_APPLICABLE",
-        "auto_tags_needs_review": "NOT_APPLICABLE"
+        "auto_tags_needs_review": "NOT_APPLICABLE",
+        "record_id": "PRESENT",
+        "is_simulated": "PRESENT",
+        "record_type": "PRESENT",
+        "filename": "PRESENT",
+        "folder_name": "PRESENT",
+        "local_simulated_path": "PRESENT",
+        "index_updated_at": "PRESENT",
+        "access_boundary": "PRESENT",
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample",
         "asset_type": "Image-only field; not applicable to document records",
         "species": "Image-only field; not applicable to document records",
         "location": "Image-only field; not applicable to document records",
@@ -1063,7 +1062,8 @@
         "usage_rights_tier": "Image-only field; not applicable to document records",
         "usage_rights_detail": "Image-only field; not applicable to document records",
         "minor_consent_status": "Image-only field; not applicable to document records",
-        "auto_tags_needs_review": "Image-only field; not applicable to document records"
+        "auto_tags_needs_review": "Image-only field; not applicable to document records",
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -1073,7 +1073,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed and eligible for cited fact lookup"
+        "disposition_note": "Indexed and eligible for cited fact lookup; linked to original Google Drive item (https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view)"
       }
     },
     {
@@ -1083,10 +1083,10 @@
       "filename": "SIM_DRAFT_OutreachNotes_Unapproved.md",
       "folder_name": "04_Approved_Facts_And_Drafts",
       "local_simulated_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_DRAFT_OutreachNotes_Unapproved.md",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/11XbA3FHYg3WDv2PpRGgHUngP9ghEOAre/view",
       "access_boundary": "Standard Team Access",
       "programme": null,
-      "index_updated_at": "2026-12-14T08:39:08Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": null,
       "species": null,
       "location": null,
@@ -1108,15 +1108,6 @@
         "approval_status": "MISSING",
         "eligible_for_fact_lookup": "PRESENT",
         "page_or_section": "PRESENT",
-        "record_id": "PRESENT",
-        "is_simulated": "PRESENT",
-        "record_type": "PRESENT",
-        "filename": "PRESENT",
-        "folder_name": "PRESENT",
-        "local_simulated_path": "PRESENT",
-        "access_boundary": "PRESENT",
-        "index_updated_at": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS",
         "asset_type": "NOT_APPLICABLE",
         "species": "NOT_APPLICABLE",
         "location": "NOT_APPLICABLE",
@@ -1125,14 +1116,22 @@
         "usage_rights_tier": "NOT_APPLICABLE",
         "usage_rights_detail": "NOT_APPLICABLE",
         "minor_consent_status": "NOT_APPLICABLE",
-        "auto_tags_needs_review": "NOT_APPLICABLE"
+        "auto_tags_needs_review": "NOT_APPLICABLE",
+        "record_id": "PRESENT",
+        "is_simulated": "PRESENT",
+        "record_type": "PRESENT",
+        "filename": "PRESENT",
+        "folder_name": "PRESENT",
+        "local_simulated_path": "PRESENT",
+        "index_updated_at": "PRESENT",
+        "access_boundary": "PRESENT",
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "programme": "Mixed working notes across programmes",
         "source_date": "Undated working draft — no approval date",
         "approval_status": "Unapproved draft — excluded from approved fact answers",
         "eligible_for_fact_lookup": "Excluded from fact lookup (draft/undated or executive-restricted)",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample",
         "asset_type": "Image-only field; not applicable to document records",
         "species": "Image-only field; not applicable to document records",
         "location": "Image-only field; not applicable to document records",
@@ -1141,7 +1140,8 @@
         "usage_rights_tier": "Image-only field; not applicable to document records",
         "usage_rights_detail": "Image-only field; not applicable to document records",
         "minor_consent_status": "Image-only field; not applicable to document records",
-        "auto_tags_needs_review": "Image-only field; not applicable to document records"
+        "auto_tags_needs_review": "Image-only field; not applicable to document records",
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -1151,7 +1151,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "standard_team",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed as non-eligible (UNAPPROVED_DRAFT, acl=standard_team); excluded from fact answers"
+        "disposition_note": "Indexed as non-eligible (UNAPPROVED_DRAFT, acl=standard_team); excluded from fact answers; Drive link (https://drive.google.com/file/d/11XbA3FHYg3WDv2PpRGgHUngP9ghEOAre/view)"
       }
     },
     {
@@ -1161,10 +1161,10 @@
       "filename": "SIM_RESTRICTED_InternalAdmin_ExecOnly.md",
       "folder_name": "04_Approved_Facts_And_Drafts",
       "local_simulated_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_RESTRICTED_InternalAdmin_ExecOnly.md",
-      "original_drive_url": null,
+      "original_drive_url": "https://drive.google.com/file/d/1vvy2owRSMuVsO9hZtojherJ5L8LAv4xP/view",
       "access_boundary": "Restricted (Executive-Only Drive Permission)",
       "programme": "Institutional Administration",
-      "index_updated_at": "2026-12-14T08:39:08Z",
+      "index_updated_at": "2026-12-19T09:50:11Z",
       "asset_type": null,
       "species": null,
       "location": null,
@@ -1186,15 +1186,6 @@
         "approval_status": "UNCLEAR",
         "eligible_for_fact_lookup": "PRESENT",
         "page_or_section": "PRESENT",
-        "record_id": "PRESENT",
-        "is_simulated": "PRESENT",
-        "record_type": "PRESENT",
-        "filename": "PRESENT",
-        "folder_name": "PRESENT",
-        "local_simulated_path": "PRESENT",
-        "access_boundary": "PRESENT",
-        "index_updated_at": "PRESENT",
-        "original_drive_url": "PENDING_DRIVE_ACCESS",
         "asset_type": "NOT_APPLICABLE",
         "species": "NOT_APPLICABLE",
         "location": "NOT_APPLICABLE",
@@ -1203,12 +1194,20 @@
         "usage_rights_tier": "NOT_APPLICABLE",
         "usage_rights_detail": "NOT_APPLICABLE",
         "minor_consent_status": "NOT_APPLICABLE",
-        "auto_tags_needs_review": "NOT_APPLICABLE"
+        "auto_tags_needs_review": "NOT_APPLICABLE",
+        "record_id": "PRESENT",
+        "is_simulated": "PRESENT",
+        "record_type": "PRESENT",
+        "filename": "PRESENT",
+        "folder_name": "PRESENT",
+        "local_simulated_path": "PRESENT",
+        "index_updated_at": "PRESENT",
+        "access_boundary": "PRESENT",
+        "original_drive_url": "PRESENT"
       },
       "field_notes": {
         "approval_status": "Internal admin record; not approved for external outreach",
         "eligible_for_fact_lookup": "Excluded from fact lookup (draft/undated or executive-restricted)",
-        "original_drive_url": "Live Google Drive URL unavailable; pending approved CWS Drive sample",
         "asset_type": "Image-only field; not applicable to document records",
         "species": "Image-only field; not applicable to document records",
         "location": "Image-only field; not applicable to document records",
@@ -1217,7 +1216,8 @@
         "usage_rights_tier": "Image-only field; not applicable to document records",
         "usage_rights_detail": "Image-only field; not applicable to document records",
         "minor_consent_status": "Image-only field; not applicable to document records",
-        "auto_tags_needs_review": "Image-only field; not applicable to document records"
+        "auto_tags_needs_review": "Image-only field; not applicable to document records",
+        "original_drive_url": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)"
       },
       "source_verification": {
         "file_exists_on_disk": true,
@@ -1227,7 +1227,7 @@
         "original_relocated_or_copied": false,
         "acl_tier": "restricted_executive",
         "index_disposition": "INDEXED",
-        "disposition_note": "Indexed as non-eligible (UNCLEAR_INTERNAL, acl=restricted_executive); excluded from fact answers"
+        "disposition_note": "Indexed as non-eligible (UNCLEAR_INTERNAL, acl=restricted_executive); excluded from fact answers; Drive link (https://drive.google.com/file/d/1vvy2owRSMuVsO9hZtojherJ5L8LAv4xP/view)"
       }
     }
   ]
