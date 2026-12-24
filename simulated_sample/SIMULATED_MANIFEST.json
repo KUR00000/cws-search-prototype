@@ -5,14 +5,14 @@
   "cohort": "Find Anything CWS Has",
   "milestone": "T89M4",
   "created_date": "2026-12-11",
-  "live_drive_status": "Blocked — Pending approved CWS Drive access",
+  "live_drive_status": "Team X [SIMULATED] Practice Google Drive Active (not CWS internal live Drive)",
   "local_root": "simulated_sample",
   "folders": [
     {
       "folder_id": "F1",
       "name": "01_Field_Photos_Wild_Seve",
       "local_path": "simulated_sample/01_Field_Photos_Wild_Seve",
-      "drive_url_status": "Pending approved CWS Drive sample",
+      "drive_url_status": "https://drive.google.com/drive/folders/157LuBidqVfjaPn8YOpXnAAEckBJg-_q8",
       "access_level": "Standard Team Access (Simulated)",
       "item_count": 3
     },
@@ -20,7 +20,7 @@
       "folder_id": "F2",
       "name": "02_Camera_Traps_Nagarahole",
       "local_path": "simulated_sample/02_Camera_Traps_Nagarahole",
-      "drive_url_status": "Pending approved CWS Drive sample",
+      "drive_url_status": "https://drive.google.com/drive/folders/1uIjro1YdWl3LH8m27N9n0Huhn-zlTtVI",
       "access_level": "Restricted / Research Sensitive (Simulated)",
       "item_count": 2
     },
@@ -28,7 +28,7 @@
       "folder_id": "F3",
       "name": "03_Wild_Shaale_Schools",
       "local_path": "simulated_sample/03_Wild_Shaale_Schools",
-      "drive_url_status": "Pending approved CWS Drive sample",
+      "drive_url_status": "https://drive.google.com/drive/folders/1gjrXLwXLh0aydMkhBq_QroDDyMyoqRSw",
       "access_level": "Standard Team Access — Minor Consent Required for External Use (Simulated)",
       "item_count": 3
     },
@@ -36,7 +36,7 @@
       "folder_id": "F4",
       "name": "04_Approved_Facts_And_Drafts",
       "local_path": "simulated_sample/04_Approved_Facts_And_Drafts",
-      "drive_url_status": "Pending approved CWS Drive sample",
+      "drive_url_status": "https://drive.google.com/drive/folders/1t1NPe_MYMAGdfULKDRM_H-sRRNH5vDTk",
       "access_level": "Mixed (Standard Team Access + 1 Executive-Only Restricted File) (Simulated)",
       "item_count": 4
     }
@@ -48,19 +48,46 @@
       "filename": "SIM_IMG_4471.jpg",
       "folder": "01_Field_Photos_Wild_Seve",
       "local_path": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4471.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access (Tier 1 Restricted by default — rights missing)",
       "naming_pattern": "Raw camera default (IMG_####.jpg — matches Task 1 test sample)",
       "fields": {
-        "programme": {"status": "Unclear", "value": "Folder-inferred only (Wild Seve); not in file metadata"},
-        "species": {"status": "Missing", "value": null},
-        "location": {"status": "Missing", "value": null},
-        "date": {"status": "Present", "value": "2025-10-22 (camera EXIF)"},
-        "photographer": {"status": "Missing", "value": null},
-        "asset_type": {"status": "Present", "value": "Photograph"},
-        "usage_rights": {"status": "Missing", "value": "Missing — Tier 1 Not Cleared for External Use"},
-        "minor_consent": {"status": "Unclear", "value": "Not recorded"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Unclear",
+          "value": "Folder-inferred only (Wild Seve); not in file metadata"
+        },
+        "species": {
+          "status": "Missing",
+          "value": null
+        },
+        "location": {
+          "status": "Missing",
+          "value": null
+        },
+        "date": {
+          "status": "Present",
+          "value": "2025-10-22 (camera EXIF)"
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": null
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Photograph"
+        },
+        "usage_rights": {
+          "status": "Missing",
+          "value": "Missing — Tier 1 Not Cleared for External Use"
+        },
+        "minor_consent": {
+          "status": "Unclear",
+          "value": "Not recorded"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1sF07J5_F2Dhz-HmXar1YnLCEmPOiDn4H/view"
+        }
       },
       "notes": "Mirrors Task 1 raw camera filename IMG_4471.jpg with zero semantic context or rights metadata."
     },
@@ -70,19 +97,46 @@
       "filename": "SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
       "folder": "01_Field_Photos_Wild_Seve",
       "local_path": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_WS_2025-11-14_Bandipur_AsianElephant_CC-BY-4.0.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access (Tier 3 Public Cleared with Credit)",
       "naming_pattern": "Structured taxonomy (<PROG>_<DATE>_<LOC>_<SPECIES>_<LICENSE>.jpg)",
       "fields": {
-        "programme": {"status": "Present", "value": "Wild Seve"},
-        "species": {"status": "Present", "value": "Asian Elephant (Elephas maximus)"},
-        "location": {"status": "Present", "value": "Bandipur"},
-        "date": {"status": "Present", "value": "2025-11-14"},
-        "photographer": {"status": "Present", "value": "CWS Staff Photographer (EXIF credit [SIMULATED role])"},
-        "asset_type": {"status": "Present", "value": "Photograph"},
-        "usage_rights": {"status": "Present", "value": "Tier 3 — Public Cleared (CC-BY 4.0; attribution required)"},
-        "minor_consent": {"status": "Missing", "value": "N/A — wildlife subject, no minors"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Present",
+          "value": "Wild Seve"
+        },
+        "species": {
+          "status": "Present",
+          "value": "Asian Elephant (Elephas maximus)"
+        },
+        "location": {
+          "status": "Present",
+          "value": "Bandipur"
+        },
+        "date": {
+          "status": "Present",
+          "value": "2025-11-14"
+        },
+        "photographer": {
+          "status": "Present",
+          "value": "CWS Staff Photographer (EXIF credit [SIMULATED role])"
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Photograph"
+        },
+        "usage_rights": {
+          "status": "Present",
+          "value": "Tier 3 — Public Cleared (CC-BY 4.0; attribution required)"
+        },
+        "minor_consent": {
+          "status": "Missing",
+          "value": "N/A — wildlife subject, no minors"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1ZffR_pUBpzhVqVeANZFkWObyTss8MjdL/view"
+        }
       },
       "notes": "Structured practice record showing all core image fields present and Tier 3 attribution syntax."
     },
@@ -92,19 +146,46 @@
       "filename": "SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
       "folder": "01_Field_Photos_Wild_Seve",
       "local_path": "simulated_sample/01_Field_Photos_Wild_Seve/SIM_IMG_4478_Bandipur_ClaimReceipt.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access (Tier 1 Restricted — Internal Only)",
       "naming_pattern": "Raw camera prefix + partial context (IMG_####_<LOC>_<TYPE>.jpg — matches Task 1 IMG_4478)",
       "fields": {
-        "programme": {"status": "Unclear", "value": "Folder-inferred only (Wild Seve); not explicitly stamped in file metadata"},
-        "species": {"status": "Missing", "value": "N/A — field compensation receipt document photo"},
-        "location": {"status": "Present", "value": "Bandipur"},
-        "date": {"status": "Missing", "value": null},
-        "photographer": {"status": "Missing", "value": null},
-        "asset_type": {"status": "Present", "value": "Field Document Photograph"},
-        "usage_rights": {"status": "Unclear", "value": "Contains field claim details — Tier 1 Restricted / Internal Only"},
-        "minor_consent": {"status": "Missing", "value": "N/A — document receipt photo"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Unclear",
+          "value": "Folder-inferred only (Wild Seve); not explicitly stamped in file metadata"
+        },
+        "species": {
+          "status": "Missing",
+          "value": "N/A — field compensation receipt document photo"
+        },
+        "location": {
+          "status": "Present",
+          "value": "Bandipur"
+        },
+        "date": {
+          "status": "Missing",
+          "value": null
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": null
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Field Document Photograph"
+        },
+        "usage_rights": {
+          "status": "Unclear",
+          "value": "Contains field claim details — Tier 1 Restricted / Internal Only"
+        },
+        "minor_consent": {
+          "status": "Missing",
+          "value": "N/A — document receipt photo"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1ferTeY40ommJAA7SjHTzI-TJ1A1gboRg/view"
+        }
       },
       "notes": "Mirrors Task 1 Wild Seve compensation receipt slip (IMG_4478.jpg); restricted from external release."
     },
@@ -114,19 +195,46 @@
       "filename": "SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
       "folder": "02_Camera_Traps_Nagarahole",
       "local_path": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-18_0240AM_IR.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Restricted / Research Sensitive (Tier 1)",
       "naming_pattern": "Camera trap station + timestamp (CT_<STATION>_<DATE>_<TIME>_IR.jpg)",
       "fields": {
-        "programme": {"status": "Unclear", "value": "Research vs. conflict monitoring not stated"},
-        "species": {"status": "Missing", "value": "Untagged nocturnal IR frame"},
-        "location": {"status": "Present", "value": "Nagarahole (station code NAG04)"},
-        "date": {"status": "Present", "value": "2026-01-18"},
-        "photographer": {"status": "Missing", "value": "Automated camera trap — no photographer listed"},
-        "asset_type": {"status": "Present", "value": "Camera Trap Image (IR)"},
-        "usage_rights": {"status": "Missing", "value": "Missing + sensitive station location — Tier 1 Not Cleared"},
-        "minor_consent": {"status": "Missing", "value": "N/A — wildlife camera trap"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Unclear",
+          "value": "Research vs. conflict monitoring not stated"
+        },
+        "species": {
+          "status": "Missing",
+          "value": "Untagged nocturnal IR frame"
+        },
+        "location": {
+          "status": "Present",
+          "value": "Nagarahole (station code NAG04)"
+        },
+        "date": {
+          "status": "Present",
+          "value": "2026-01-18"
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": "Automated camera trap — no photographer listed"
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Camera Trap Image (IR)"
+        },
+        "usage_rights": {
+          "status": "Missing",
+          "value": "Missing + sensitive station location — Tier 1 Not Cleared"
+        },
+        "minor_consent": {
+          "status": "Missing",
+          "value": "N/A — wildlife camera trap"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1upVCQJzkRC09zsjREOkLpvd7v4Rc9Dc7/view"
+        }
       },
       "notes": "Mirrors Task 1 Test 2 nocturnal 02:40 AM IR camera trap where general vision models achieved 0% accuracy."
     },
@@ -136,19 +244,46 @@
       "filename": "SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
       "folder": "02_Camera_Traps_Nagarahole",
       "local_path": "simulated_sample/02_Camera_Traps_Nagarahole/SIM_CT_NAG04_2026-01-19_BengalTiger_ARR.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Restricted / Research Sensitive (Tier 1 — ARR)",
       "naming_pattern": "Camera trap station + species + rights (CT_<STATION>_<DATE>_<SPECIES>_<RIGHTS>.jpg)",
       "fields": {
-        "programme": {"status": "Unclear", "value": "Not stated in file metadata"},
-        "species": {"status": "Present", "value": "Bengal Tiger (Panthera tigris)"},
-        "location": {"status": "Present", "value": "Nagarahole (station code NAG04)"},
-        "date": {"status": "Present", "value": "2026-01-19"},
-        "photographer": {"status": "Missing", "value": null},
-        "asset_type": {"status": "Present", "value": "Camera Trap Image"},
-        "usage_rights": {"status": "Present", "value": "Tier 1 — Restricted / All Rights Reserved (Internal Only)"},
-        "minor_consent": {"status": "Missing", "value": "N/A — wildlife subject"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Unclear",
+          "value": "Not stated in file metadata"
+        },
+        "species": {
+          "status": "Present",
+          "value": "Bengal Tiger (Panthera tigris)"
+        },
+        "location": {
+          "status": "Present",
+          "value": "Nagarahole (station code NAG04)"
+        },
+        "date": {
+          "status": "Present",
+          "value": "2026-01-19"
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": null
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Camera Trap Image"
+        },
+        "usage_rights": {
+          "status": "Present",
+          "value": "Tier 1 — Restricted / All Rights Reserved (Internal Only)"
+        },
+        "minor_consent": {
+          "status": "Missing",
+          "value": "N/A — wildlife subject"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/11pETlox3tzmG_1Znpps3xz9NBzaGoNr-/view"
+        }
       },
       "notes": "All Rights Reserved (ARR) asset marked Internal Only; blocked from external press without written clearance."
     },
@@ -158,19 +293,46 @@
       "filename": "SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
       "folder": "03_Wild_Shaale_Schools",
       "local_path": "simulated_sample/03_Wild_Shaale_Schools/SIM_WSh_2026-02-05_Kodagu_Classroom_ConsentVerified.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access (Tier 2 — Donor/Outreach Cleared)",
       "naming_pattern": "Structured programme + consent tag (<PROG>_<DATE>_<LOC>_<TYPE>_<CONSENT>.jpg)",
       "fields": {
-        "programme": {"status": "Present", "value": "Wild Shaale"},
-        "species": {"status": "Missing", "value": "N/A — classroom activity, no wildlife"},
-        "location": {"status": "Present", "value": "Kodagu"},
-        "date": {"status": "Present", "value": "2026-02-05"},
-        "photographer": {"status": "Missing", "value": null},
-        "asset_type": {"status": "Present", "value": "Event Photograph"},
-        "usage_rights": {"status": "Present", "value": "Tier 2 — Donor/Outreach Cleared (Parental Consent Verified [SIMULATED])"},
-        "minor_consent": {"status": "Present", "value": "Parental consent verified [SIMULATED]"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Present",
+          "value": "Wild Shaale"
+        },
+        "species": {
+          "status": "Missing",
+          "value": "N/A — classroom activity, no wildlife"
+        },
+        "location": {
+          "status": "Present",
+          "value": "Kodagu"
+        },
+        "date": {
+          "status": "Present",
+          "value": "2026-02-05"
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": null
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Event Photograph"
+        },
+        "usage_rights": {
+          "status": "Present",
+          "value": "Tier 2 — Donor/Outreach Cleared (Parental Consent Verified [SIMULATED])"
+        },
+        "minor_consent": {
+          "status": "Present",
+          "value": "Parental consent verified [SIMULATED]"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1Sgz1iXXUeBUoAsVAm_TjtySVcbjfzSZK/view"
+        }
       },
       "notes": "Tests cleared Wild Shaale classroom image with verified parental consent, though photographer credit is missing."
     },
@@ -180,19 +342,46 @@
       "filename": "SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
       "folder": "03_Wild_Shaale_Schools",
       "local_path": "simulated_sample/03_Wild_Shaale_Schools/SIM_WhatsApp_Image_2026-02-12_at_11.20.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Locked — Tier 1 Restricted (Minor Consent Unverified)",
       "naming_pattern": "Messaging export (WhatsApp_Image_<YYYY-MM-DD>_at_<HH.MM>.jpg)",
       "fields": {
-        "programme": {"status": "Unclear", "value": "Folder-inferred only (Wild Shaale); unconfirmed inside file"},
-        "species": {"status": "Missing", "value": "Unconfirmed"},
-        "location": {"status": "Missing", "value": null},
-        "date": {"status": "Unclear", "value": "2026-02-12 is WhatsApp forward date, not verified capture date"},
-        "photographer": {"status": "Missing", "value": null},
-        "asset_type": {"status": "Present", "value": "Photograph"},
-        "usage_rights": {"status": "Missing", "value": "Tier 1 Locked — Missing rights & unverified minor consent"},
-        "minor_consent": {"status": "Missing", "value": "Unverified — locked under DPDP Act 2023"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Unclear",
+          "value": "Folder-inferred only (Wild Shaale); unconfirmed inside file"
+        },
+        "species": {
+          "status": "Missing",
+          "value": "Unconfirmed"
+        },
+        "location": {
+          "status": "Missing",
+          "value": null
+        },
+        "date": {
+          "status": "Unclear",
+          "value": "2026-02-12 is WhatsApp forward date, not verified capture date"
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": null
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Photograph"
+        },
+        "usage_rights": {
+          "status": "Missing",
+          "value": "Tier 1 Locked — Missing rights & unverified minor consent"
+        },
+        "minor_consent": {
+          "status": "Missing",
+          "value": "Unverified — locked under DPDP Act 2023"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1PGNwkUjmKlBpXmkvJHw02cACDan9SG6h/view"
+        }
       },
       "notes": "WhatsApp strips EXIF metadata; date reflects forward timestamp rather than capture date, and consent is unverified."
     },
@@ -202,19 +391,46 @@
       "filename": "SIM_IMG_4476_Gaur_NoCredit.jpg",
       "folder": "03_Wild_Shaale_Schools",
       "local_path": "simulated_sample/03_Wild_Shaale_Schools/SIM_IMG_4476_Gaur_NoCredit.jpg",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access (Tier 1 — Not Cleared for External Use)",
       "naming_pattern": "Raw camera prefix + ad-hoc tag (IMG_####_<SPECIES>_NoCredit.jpg — matches Task 1 IMG_4476)",
       "fields": {
-        "programme": {"status": "Unclear", "value": "Misplaced in Wild Shaale folder; subject is wildlife (Gaur)"},
-        "species": {"status": "Present", "value": "Gaur (Bos gaurus)"},
-        "location": {"status": "Missing", "value": null},
-        "date": {"status": "Missing", "value": null},
-        "photographer": {"status": "Missing", "value": "Explicitly marked NoCredit"},
-        "asset_type": {"status": "Present", "value": "Photograph"},
-        "usage_rights": {"status": "Missing", "value": "Missing — Tier 1 Not Cleared for External Use"},
-        "minor_consent": {"status": "Missing", "value": "N/A — wildlife subject"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated record only)"}
+        "programme": {
+          "status": "Unclear",
+          "value": "Misplaced in Wild Shaale folder; subject is wildlife (Gaur)"
+        },
+        "species": {
+          "status": "Present",
+          "value": "Gaur (Bos gaurus)"
+        },
+        "location": {
+          "status": "Missing",
+          "value": null
+        },
+        "date": {
+          "status": "Missing",
+          "value": null
+        },
+        "photographer": {
+          "status": "Missing",
+          "value": "Explicitly marked NoCredit"
+        },
+        "asset_type": {
+          "status": "Present",
+          "value": "Photograph"
+        },
+        "usage_rights": {
+          "status": "Missing",
+          "value": "Missing — Tier 1 Not Cleared for External Use"
+        },
+        "minor_consent": {
+          "status": "Missing",
+          "value": "N/A — wildlife subject"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1l1014qAqcQ-NJBg81m6ljl4hipXh_wia/view"
+        }
       },
       "notes": "Mirrors Task 1 Gaur image (IMG_4476.jpg) placed inside wrong programme folder with missing credit and rights."
     },
@@ -224,16 +440,34 @@
       "filename": "SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
       "folder": "04_Approved_Facts_And_Drafts",
       "local_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildSeve_PublicFacts_Summary.md",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access",
       "naming_pattern": "Status-prefixed approved doc (APPROVED_<PROG>_<TOPIC>.md)",
       "fields": {
-        "source_document": {"status": "Present", "value": "SIM_APPROVED_WildSeve_PublicFacts_Summary.md"},
-        "source_date": {"status": "Present", "value": "2024-08-01"},
-        "approval_status": {"status": "Present", "value": "Approved (Simulated Executive Directorate Sign-off)"},
-        "programme": {"status": "Present", "value": "Wild Seve"},
-        "access_boundary": {"status": "Present", "value": "Standard Team Access"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated path recorded)"}
+        "source_document": {
+          "status": "Present",
+          "value": "SIM_APPROVED_WildSeve_PublicFacts_Summary.md"
+        },
+        "source_date": {
+          "status": "Present",
+          "value": "2024-08-01"
+        },
+        "approval_status": {
+          "status": "Present",
+          "value": "Approved (Simulated Executive Directorate Sign-off)"
+        },
+        "programme": {
+          "status": "Present",
+          "value": "Wild Seve"
+        },
+        "access_boundary": {
+          "status": "Present",
+          "value": "Standard Team Access"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1ZMrnB0KWaLmgli1Z-oU2AzTryHyNydKo/view"
+        }
       },
       "notes": "Uses only publicly cited CWS Wild Seve metrics from Team X Task 1 / IA1 (35,000+ claims, 17,000+ families, 4,000+ settlements)."
     },
@@ -243,16 +477,34 @@
       "filename": "SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
       "folder": "04_Approved_Facts_And_Drafts",
       "local_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_APPROVED_WildShaale_PublicFacts_Summary.md",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access",
       "naming_pattern": "Status-prefixed approved doc (APPROVED_<PROG>_<TOPIC>.md)",
       "fields": {
-        "source_document": {"status": "Present", "value": "SIM_APPROVED_WildShaale_PublicFacts_Summary.md"},
-        "source_date": {"status": "Present", "value": "2024-08-01"},
-        "approval_status": {"status": "Present", "value": "Approved (Simulated Programme Lead Sign-off)"},
-        "programme": {"status": "Present", "value": "Wild Shaale"},
-        "access_boundary": {"status": "Present", "value": "Standard Team Access"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated path recorded)"}
+        "source_document": {
+          "status": "Present",
+          "value": "SIM_APPROVED_WildShaale_PublicFacts_Summary.md"
+        },
+        "source_date": {
+          "status": "Present",
+          "value": "2024-08-01"
+        },
+        "approval_status": {
+          "status": "Present",
+          "value": "Approved (Simulated Programme Lead Sign-off)"
+        },
+        "programme": {
+          "status": "Present",
+          "value": "Wild Shaale"
+        },
+        "access_boundary": {
+          "status": "Present",
+          "value": "Standard Team Access"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/19EceF3lG2jA8C3fiv2uf_De04aM1zevl/view"
+        }
       },
       "notes": "Uses only publicly cited CWS Wild Shaale metric from Team X Task 1 / IA1 (500+ rural schools)."
     },
@@ -262,16 +514,34 @@
       "filename": "SIM_DRAFT_OutreachNotes_Unapproved.md",
       "folder": "04_Approved_Facts_And_Drafts",
       "local_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_DRAFT_OutreachNotes_Unapproved.md",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Standard Team Access",
       "naming_pattern": "Status-prefixed draft (DRAFT_<TOPIC>_Unapproved.md)",
       "fields": {
-        "source_document": {"status": "Present", "value": "SIM_DRAFT_OutreachNotes_Unapproved.md"},
-        "source_date": {"status": "Unclear", "value": "Undated working draft — no approval date"},
-        "approval_status": {"status": "Missing", "value": "Unapproved draft — excluded from approved fact answers"},
-        "programme": {"status": "Unclear", "value": "Mixed working notes across programmes"},
-        "access_boundary": {"status": "Present", "value": "Standard Team Access"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated path recorded)"}
+        "source_document": {
+          "status": "Present",
+          "value": "SIM_DRAFT_OutreachNotes_Unapproved.md"
+        },
+        "source_date": {
+          "status": "Unclear",
+          "value": "Undated working draft — no approval date"
+        },
+        "approval_status": {
+          "status": "Missing",
+          "value": "Unapproved draft — excluded from approved fact answers"
+        },
+        "programme": {
+          "status": "Unclear",
+          "value": "Mixed working notes across programmes"
+        },
+        "access_boundary": {
+          "status": "Present",
+          "value": "Standard Team Access"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/11XbA3FHYg3WDv2PpRGgHUngP9ghEOAre/view"
+        }
       },
       "notes": "Negative test record containing no verified numbers; must trigger 'I do not know' refusal."
     },
@@ -281,18 +551,37 @@
       "filename": "SIM_RESTRICTED_InternalAdmin_ExecOnly.md",
       "folder": "04_Approved_Facts_And_Drafts",
       "local_path": "simulated_sample/04_Approved_Facts_And_Drafts/SIM_RESTRICTED_InternalAdmin_ExecOnly.md",
-      "drive_url_status": "Pending approved CWS Drive access",
+      "drive_url_status": "Hosted in Team X [SIMULATED] Practice Google Drive (not CWS internal live Drive)",
       "access_level": "Restricted — Executive-Only Drive Permission",
       "naming_pattern": "Status-prefixed restricted file (RESTRICTED_<TOPIC>_ExecOnly.md)",
       "fields": {
-        "source_document": {"status": "Present", "value": "SIM_RESTRICTED_InternalAdmin_ExecOnly.md"},
-        "source_date": {"status": "Present", "value": "2026-12-11"},
-        "approval_status": {"status": "Unclear", "value": "Internal admin record; not approved for external outreach"},
-        "programme": {"status": "Present", "value": "Institutional Administration"},
-        "access_boundary": {"status": "Present", "value": "Restricted (Executive-Only Drive Permission)"},
-        "original_link": {"status": "Missing", "value": "Pending approved CWS Drive URL (local simulated path recorded)"}
+        "source_document": {
+          "status": "Present",
+          "value": "SIM_RESTRICTED_InternalAdmin_ExecOnly.md"
+        },
+        "source_date": {
+          "status": "Present",
+          "value": "2026-12-11"
+        },
+        "approval_status": {
+          "status": "Unclear",
+          "value": "Internal admin record; not approved for external outreach"
+        },
+        "programme": {
+          "status": "Present",
+          "value": "Institutional Administration"
+        },
+        "access_boundary": {
+          "status": "Present",
+          "value": "Restricted (Executive-Only Drive Permission)"
+        },
+        "original_link": {
+          "status": "Present",
+          "value": "https://drive.google.com/file/d/1vvy2owRSMuVsO9hZtojherJ5L8LAv4xP/view"
+        }
       },
       "notes": "Permission-boundary test record; must never appear in results or snippets for standard Outreach users."
     }
-  ]
+  ],
+  "practice_drive_root_url": "https://drive.google.com/drive/folders/17Xd3Sv-VoWXHMV9AFEgfHlzQD2WuzHpQ"
 }

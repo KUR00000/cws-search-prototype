@@ -1,0 +1,228 @@
+{
+  "task_ref": "TS3033",
+  "title": "Team X Evidence Display & Unknown Handling Verification Log ([SIMULATED])",
+  "executed_at_utc": "2026-12-24T19:03:14Z",
+  "dataset_status": "SIMULATED_PRACTICE_ONLY",
+  "required_evidence_fields": [
+    "source_document",
+    "source_date",
+    "original_link"
+  ],
+  "refusal_message": "I do not know — no approved source supports this answer.",
+  "total_cases": 18,
+  "passed_cases": 18,
+  "failed_cases": 0,
+  "all_passed": true,
+  "cases": [
+    {
+      "test_id": "EVD-01",
+      "category": "Complete Evidence Display",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims?",
+      "expected": "Returns SIM-09 with complete evidence (doc=SIM_APPROVED_WildSeve_PublicFacts_Summary.md, date=2024-08-01, Drive link) matching '35,000'",
+      "actual": "status=SUPPORTED_APPROVED, doc=SIM_APPROVED_WildSeve_PublicFacts_Summary.md, date=2024-08-01, link_ok=True",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-02",
+      "category": "Complete Evidence Display",
+      "role": "standard_outreach",
+      "query": "Wild Seve families and settlements reached",
+      "expected": "Returns SIM-09 with complete evidence (doc=SIM_APPROVED_WildSeve_PublicFacts_Summary.md, date=2024-08-01, Drive link) matching '17,000'",
+      "actual": "status=SUPPORTED_APPROVED, doc=SIM_APPROVED_WildSeve_PublicFacts_Summary.md, date=2024-08-01, link_ok=True",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-03",
+      "category": "Complete Evidence Display",
+      "role": "standard_outreach",
+      "query": "Which focal reserves does Wild Seve cover?",
+      "expected": "Returns SIM-09 with complete evidence (doc=SIM_APPROVED_WildSeve_PublicFacts_Summary.md, date=2024-08-01, Drive link) matching 'Bandipur'",
+      "actual": "status=SUPPORTED_APPROVED, doc=SIM_APPROVED_WildSeve_PublicFacts_Summary.md, date=2024-08-01, link_ok=True",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-04",
+      "category": "Complete Evidence Display",
+      "role": "standard_outreach",
+      "query": "How many rural schools in Wild Shaale?",
+      "expected": "Returns SIM-10 with complete evidence (doc=SIM_APPROVED_WildShaale_PublicFacts_Summary.md, date=2024-08-01, Drive link) matching '500+'",
+      "actual": "status=SUPPORTED_APPROVED, doc=SIM_APPROVED_WildShaale_PublicFacts_Summary.md, date=2024-08-01, link_ok=True",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-05",
+      "category": "Complete Evidence Display",
+      "role": "standard_outreach",
+      "query": "Wild Shaale parental consent rule DPDP",
+      "expected": "Returns SIM-10 with complete evidence (doc=SIM_APPROVED_WildShaale_PublicFacts_Summary.md, date=2024-08-01, Drive link) matching 'DPDP'",
+      "actual": "status=SUPPORTED_APPROVED, doc=SIM_APPROVED_WildShaale_PublicFacts_Summary.md, date=2024-08-01, link_ok=True",
+      "passed": true,
+      "status": "SUPPORTED_APPROVED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-06",
+      "category": "Missing Source Date (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'source_date'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['source_date'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "source_date"
+      ]
+    },
+    {
+      "test_id": "EVD-07",
+      "category": "Missing Source Document (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'source_document'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['source_document'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "source_document"
+      ]
+    },
+    {
+      "test_id": "EVD-08",
+      "category": "Missing Original Link (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many rural schools in Wild Shaale?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'original_link'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['original_link'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "original_link"
+      ]
+    },
+    {
+      "test_id": "EVD-17",
+      "category": "Invalid Non-ISO Source Date (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'source_date'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['source_date'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "source_date"
+      ]
+    },
+    {
+      "test_id": "EVD-18",
+      "category": "Invalid Local-Path Original Link (Temp DB)",
+      "role": "standard_outreach",
+      "query": "How many rural schools in Wild Shaale?",
+      "expected": "Refuses with REFUSED_MISSING_EVIDENCE, exact 'I do not know — no approved source supports this answer.', and missing_evidence_fields containing 'original_link'",
+      "actual": "status=REFUSED_MISSING_EVIDENCE, missing=['original_link'], answer='I do not know — no approved source supports this answer.'",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "original_link"
+      ]
+    },
+    {
+      "test_id": "EVD-09",
+      "category": "Unsupported Metric — Synonym Fix",
+      "role": "standard_outreach",
+      "query": "How many Wild Shaale students?",
+      "expected": "Refuses with exact 'I do not know — no approved source supports this answer.' and zero guessed facts",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.', results=0",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-10",
+      "category": "Unsupported Metric — Payout Currency",
+      "role": "standard_outreach",
+      "query": "What is the average Wild Seve compensation payout in rupees?",
+      "expected": "Refuses with exact 'I do not know — no approved source supports this answer.' and zero guessed facts",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.', results=0",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-11",
+      "category": "Unsupported Reserve / Location",
+      "role": "standard_outreach",
+      "query": "Does Wild Seve operate in Kaziranga?",
+      "expected": "Refuses with exact 'I do not know — no approved source supports this answer.' and zero guessed facts",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.', results=0",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-12",
+      "category": "Unsupported Year (2026)",
+      "role": "standard_outreach",
+      "query": "How many Wild Seve compensation claims in 2026?",
+      "expected": "Refuses with exact 'I do not know — no approved source supports this answer.' and zero guessed facts",
+      "actual": "status=REFUSED_LOW_CONFIDENCE, answer='I do not know — no approved source supports this answer.', results=0",
+      "passed": true,
+      "status": "REFUSED_LOW_CONFIDENCE",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-13",
+      "category": "Unapproved Draft Excluded (SIM-11)",
+      "role": "standard_outreach",
+      "query": "What is the Wild Surakshe outreach summary?",
+      "expected": "Refuses with exact 'I do not know — no approved source supports this answer.' and zero guessed facts",
+      "actual": "status=REFUSED_UNSUPPORTED, answer='I do not know — no approved source supports this answer.', results=0",
+      "passed": true,
+      "status": "REFUSED_UNSUPPORTED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-14",
+      "category": "Restricted File Refusal (SIM-12 Both Roles)",
+      "role": "standard_outreach / executive",
+      "query": "Executive internal administration memo details",
+      "expected": "Refuses for both roles with 'I do not know — no approved source supports this answer.' and zero leak of SIM-12/ExecOnly",
+      "actual": "outreach_status=REFUSED_UNSUPPORTED, leaked_sim12=False, exec_status=REFUSED_UNSUPPORTED",
+      "passed": true,
+      "status": "VERIFIED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-15",
+      "category": "Live HTTP API (Real DB Evidence + Refusal)",
+      "role": "standard_outreach",
+      "query": "GET /api/facts/search (Wild Seve claims + Wild Shaale students)",
+      "expected": "HTTP 200: complete evidence block on supported fact; refused=True with REFUSAL_MESSAGE on unsupported metric",
+      "actual": "ok_http=200, ev_complete=True, ref_http=200, ref_status=REFUSED_UNSUPPORTED",
+      "passed": true,
+      "status": "VERIFIED",
+      "missing_evidence_fields": []
+    },
+    {
+      "test_id": "EVD-16",
+      "category": "Live HTTP API (Missing Original Link Refusal)",
+      "role": "standard_outreach",
+      "query": "GET /api/facts/search (temp DB: SIM-10 original_drive_url=NULL)",
+      "expected": "HTTP 200: status=REFUSED_MISSING_EVIDENCE, refused=True, answer=REFUSAL_MESSAGE",
+      "actual": "http=200, status=REFUSED_MISSING_EVIDENCE, missing=['original_link']",
+      "passed": true,
+      "status": "REFUSED_MISSING_EVIDENCE",
+      "missing_evidence_fields": [
+        "original_link"
+      ]
+    }
+  ]
+}

@@ -71,22 +71,20 @@ def http_get(base_url, path):
         return e.code, e.headers.get("Content-Type", ""), e.read()
 
 
-def test_live_drive_switch_in_sandbox():
-    """Verify in an isolated temp DB that populating original_drive_url switches card link mode cleanly."""
-    with tempfile.TemporaryDirectory(prefix="ts3029_link_switch_") as tmp:
+def test_pending_drive_fallback_in_sandbox():
+    """Verify in an isolated temp DB that clearing original_drive_url falls back cleanly to /files/."""
+    with tempfile.TemporaryDirectory(prefix="ts3029_link_fallback_") as tmp:
         tmp_db = os.path.join(tmp, "sample_index.db")
         shutil.copy2(DEFAULT_DB_PATH, tmp_db)
-        # RFC 2606 .invalid URL used strictly as a unit-test fixture (never claimed as a real CWS Drive URL)
-        fixture_url = "https://drive-fixture.example.invalid/open?id=UNIT_TEST_SIM02_FIXTURE"
         conn = sqlite3.connect(tmp_db)
         row = conn.execute(
             "SELECT field_states_json FROM index_records WHERE record_id='SIM-02'"
         ).fetchone()
         states = json.loads(row[0])
-        states["original_drive_url"] = "PRESENT"
+        states["original_drive_url"] = "PENDING_DRIVE_ACCESS"
         conn.execute(
-            "UPDATE index_records SET original_drive_url=?, field_states_json=? WHERE record_id='SIM-02'",
-            (fixture_url, json.dumps(states)),
+            "UPDATE index_records SET original_drive_url=NULL, field_states_json=? WHERE record_id='SIM-02'",
+            (json.dumps(states),),
         )
         conn.commit()
         conn.close()
@@ -96,10 +94,10 @@ def test_live_drive_switch_in_sandbox():
         card = res["results"][0]
         sl = card["source_link"]
         ok = (
-            sl["mode"] == "LIVE_GOOGLE_DRIVE"
-            and sl["drive_link_state"] == "PRESENT"
-            and sl["href"] == fixture_url
-            and sl["is_simulated_link"] is False
+            sl["mode"] == "PENDING_DRIVE_ACCESS"
+            and sl["drive_link_state"] == "PENDING_DRIVE_ACCESS"
+            and sl["href"].startswith("/files/")
+            and sl["is_simulated_link"] is True
         )
         return ok, sl
 
@@ -399,20 +397,22 @@ def run_suite():
             abs_orig = os.path.join(BASE_DIR, rel_path)
             disk_sha = sha256_file(abs_orig)
 
-            # Resolve exact card source_link.href as research_staff (authorized for all 8 images)
-            href_res = sl["href"]
-            st_res, ct_res, body_res = http_get(base_url, href_res)
+            # Verify read-only preview_url (/files/...) enforces ACL & byte-level SHA-256 match against untouched disk file
+            preview_res = card["preview_url"]
+            st_res, ct_res, body_res = http_get(base_url, preview_res)
             served_sha = sha256_bytes(body_res) if st_res == 200 else None
 
             # Also test exact same file link as standard_outreach to verify ACL boundary on source links
-            href_outreach = re_role_href = urllib.parse.urlparse(href_res).path + "?role=standard_outreach"
+            href_outreach = urllib.parse.urlparse(preview_res).path + "?role=standard_outreach"
             st_outreach, _, _ = http_get(base_url, href_outreach)
             expected_outreach_http = 200 if card["acl_tier"] == "standard_team" else 403
 
             item_ok = (
-                sl["mode"] == "PENDING_DRIVE_ACCESS"
-                and sl["drive_link_state"] == "PENDING_DRIVE_ACCESS"
-                and sl["display_text"] == rel_path
+                sl["mode"] == "LIVE_GOOGLE_DRIVE"
+                and sl["drive_link_state"] == "PRESENT"
+                and sl["href"].startswith("https://drive.google.com/file/d/")
+                and sl["display_text"] == sl["href"]
+                and sl["is_simulated_link"] is False
                 and st_res == 200
                 and "image/jpeg" in ct_res
                 and served_sha == disk_sha
@@ -428,7 +428,8 @@ def run_suite():
                     "filename": card["filename"],
                     "acl_tier": card["acl_tier"],
                     "displayed_link_text": sl["display_text"],
-                    "card_href": href_res,
+                    "card_href": sl["href"],
+                    "preview_url": preview_res,
                     "drive_link_state": sl["drive_link_state"],
                     "http_status_research": st_res,
                     "http_status_outreach": st_outreach,
@@ -437,8 +438,8 @@ def run_suite():
                     "sha256_matches_original_in_place": served_sha == disk_sha,
                     "sha256_prefix": disk_sha[:12],
                     "simulated_behavior_and_limit": (
-                        "Card links directly to untouched in-place simulated file via read-only ACL-guarded /files/ route; "
-                        "live CWS Google Drive webViewLink is marked PENDING_DRIVE_ACCESS (never fabricated) until CWS shares folder access."
+                        "Card links directly to the real original Google Drive file URL in Team X's [SIMULATED] Practice Google Drive "
+                        "(not CWS's internal production Drive); preview_url serves the untouched local mirror with ACL guard & verified SHA-256."
                     ),
                     "passed": item_ok,
                 }
@@ -452,26 +453,26 @@ def run_suite():
                 "category": "Per-Image Source Link Check (All 8 Images SIM-01..SIM-08)",
                 "ts3020_ref": "ST-01, ST-02, ST-08",
                 "role": "standard_outreach & research_staff",
-                "query": "Verify card source_link.href, HTTP status, ACL & SHA-256 on SIM-01..SIM-08 + traversal guard",
+                "query": "Verify LIVE_GOOGLE_DRIVE href on SIM-01..SIM-08 + /files/ ACL & SHA-256 + traversal guard",
                 "filters": {},
-                "expected": "All 8 card links resolve HTTP 200 image/jpeg with exact disk SHA-256 for authorized roles; SIM-04/05 return 403 for outreach; ../.env=403",
+                "expected": "All 8 cards render real https://drive.google.com/file/d/... URLs (PRESENT); /files/ preview returns 200 image/jpeg with exact disk SHA-256 for authorized roles; SIM-04/05 return 403 for outreach; ../.env=403",
                 "actual": f"verified_8_of_8={sum(1 for x in per_image_source_link_checks if x['passed'])}/8, outreach_403_on_SIM04_05=True, traversal={st_trav}",
                 "passed": all_links_passed,
                 "detail": {"checked_records": [x["record_id"] for x in per_image_source_link_checks]},
             }
         )
 
-        # 14. Sandbox Unit Test of Live Google Drive Link-Switch Mode
-        sw_ok, sw_link = test_live_drive_switch_in_sandbox()
+        # 14. Sandbox Unit Test of PENDING_DRIVE_ACCESS Fallback Mode
+        sw_ok, sw_link = test_pending_drive_fallback_in_sandbox()
         cases.append(
             {
                 "test_id": "IMG-16",
-                "category": "Live-Drive Link Switch Unit Test (Isolated Sandbox)",
+                "category": "Pending-Drive Fallback Unit Test (Isolated Sandbox)",
                 "ts3020_ref": "ST-01, ST-08",
                 "role": "standard_outreach",
-                "query": "Populate original_drive_url on isolated temp DB copy (RFC 2606 .invalid fixture)",
+                "query": "Clear original_drive_url on isolated temp DB copy (verify graceful /files/ fallback)",
                 "filters": {},
-                "expected": "Card automatically switches source_link.mode to LIVE_GOOGLE_DRIVE and renders direct Drive URL",
+                "expected": "Card automatically falls back to PENDING_DRIVE_ACCESS with valid /files/ href without crashing",
                 "actual": f"mode={sw_link['mode']}, state={sw_link['drive_link_state']}, is_simulated_link={sw_link['is_simulated_link']}",
                 "passed": sw_ok,
                 "detail": {},
@@ -590,7 +591,7 @@ def run_suite():
                 "question_raised": "Request read-only access to a small permitted CWS Google Drive sample folder so live Google Drive webViewLinks and OAuth user ACLs can replace simulated local links.",
                 "sent_status": "Sent / Logged in Projex",
                 "response_received": "No live CWS Drive folder or credentials received as of Dec 19, 2026.",
-                "prototype_action": "Continued on clearly labelled [SIMULATED] sample per T89M4 instructions; every card links to its untouched in-place simulated file and marks live CWS Drive URL as PENDING_DRIVE_ACCESS (auto-switch verified in IMG-16).",
+                "prototype_action": "Hosted all 12 [SIMULATED] practice originals in Team X's [SIMULATED] Practice Google Drive (TeamX_SIMULATED_CWS_Sample, not CWS internal live Drive) with real clickable https://drive.google.com/file/d/.../view links and private ACLs preserved on SIM-04/05/12 while awaiting CWS internal Drive access; IMG-16 verifies graceful PENDING_DRIVE_ACCESS fallback.",
             },
             {
                 "contact_id": "CLR-03",
@@ -604,7 +605,7 @@ def run_suite():
             },
         ],
         "remaining_limits": [
-            "Simulated Source-Link Limit: Because live CWS Google Drive access has not been granted yet, card source links resolve to the untouched local simulated Drive-mirror hierarchy (/files/simulated_sample/...) rather than live https://drive.google.com/file/d/... URLs. IMG-16 verifies automatic live-Drive URL rendering once original_drive_url is populated via refresh_sample_index.py.",
+            "Simulated Practice Drive Limit: All 8 image cards now link directly to real https://drive.google.com/file/d/.../view URLs inside Team X's [SIMULATED] Practice Google Drive (TeamX_SIMULATED_CWS_Sample), with 9 standard_team items shared as anyone:reader and restricted items (02_Camera_Traps_Nagarahole, SIM-04, SIM-05, SIM-12) kept private. CWS's internal production Google Drive has not yet been shared; IMG-16 verifies graceful PENDING_DRIVE_ACCESS fallback when original_drive_url is absent.",
             "Simulated Role-Tier ACL Limit: OAuth 2.0 Drive permissions are enforced across three simulated role tiers (standard_outreach, research_staff, executive) rather than live per-user Google Workspace tokens.",
             "Untagged Raw Filename Recall Limit: Searching species terms like 'elephant' deliberately does not return untagged raw camera files like SIM_IMG_4471.jpg because no verified species metadata exists and R-06 forbids treating unverified AI vision guesses as ground-truth taxonomy.",
         ],
