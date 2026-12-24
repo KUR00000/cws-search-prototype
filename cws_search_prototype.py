@@ -649,6 +649,420 @@ class CWSSearchEngine:
             ),
         }
 
+    # ------------------------------------------------------------------
+    # TS3031: Approved Fact Source Selection Registry
+    # ------------------------------------------------------------------
+    def get_fact_sources(self, role="standard_outreach", include_excluded_audit=False):
+        """Return approved fact sources visible to caller_role.
+
+        For standard UI/API calls (`include_excluded_audit=False`), NEVER expose
+        restricted document titles or existence (`SIM-12`) to unauthorized roles (R-02).
+        """
+        allowed = validate_role(role)
+        placeholders = ",".join("?" for _ in allowed)
+        with self._connect() as conn:
+            if include_excluded_audit:
+                rows = [
+                    self._row_to_dict(r)
+                    for r in conn.execute(
+                        "SELECT * FROM index_records WHERE record_type='document' ORDER BY record_id"
+                    ).fetchall()
+                ]
+            else:
+                rows = [
+                    self._row_to_dict(r)
+                    for r in conn.execute(
+                        f"""SELECT * FROM index_records
+                            WHERE record_type='document' AND acl_tier IN ({placeholders})
+                            ORDER BY record_id""",
+                        allowed,
+                    ).fetchall()
+                ]
+
+        approved = []
+        excluded = []
+        for r in rows:
+            is_approved = (
+                r.get("approval_status") == "APPROVED"
+                and bool(r.get("eligible_for_fact_lookup"))
+                and bool(r.get("source_document"))
+                and bool(r.get("source_date"))
+                and r.get("acl_tier") in allowed
+            )
+            entry = {
+                "record_id": r["record_id"],
+                "is_simulated": r["is_simulated"],
+                "source_document": r["source_document"] or r["filename"],
+                "programme": r.get("programme"),
+                "programme_state": r["field_states"].get("programme", "MISSING"),
+                "source_date": r.get("source_date"),
+                "source_date_state": r["field_states"].get("source_date", "MISSING"),
+                "approval_status": r.get("approval_status"),
+                "approval_note": r["field_notes"].get("approval_status", ""),
+                "eligible_for_fact_lookup": bool(r.get("eligible_for_fact_lookup")),
+                "acl_tier": r["acl_tier"],
+                "access_boundary": r["access_boundary"],
+                "page_or_section": r.get("page_or_section"),
+                "original_drive_url": r.get("original_drive_url"),
+                "drive_link_state": r["field_states"].get("original_drive_url", "PENDING_DRIVE_ACCESS"),
+                "local_simulated_path": r.get("local_simulated_path"),
+                "selection_decision": "SELECTED_APPROVED" if is_approved else "EXCLUDED",
+                "exclusion_reason": None if is_approved else self._doc_exclusion_reason(r),
+            }
+            if is_approved:
+                approved.append(entry)
+            else:
+                excluded.append(entry)
+
+        return {
+            "role": role,
+            "allowed_acl_tiers": list(allowed),
+            "approved_count": len(approved),
+            "approved_sources": approved,
+            "excluded_visible_count": len(excluded),
+            "excluded_visible_sources": excluded,
+        }
+
+    @staticmethod
+    def _doc_exclusion_reason(rec):
+        reasons = []
+        if rec.get("approval_status") != "APPROVED":
+            reasons.append(f"approval_status={rec.get('approval_status')}")
+        if not rec.get("source_date"):
+            reasons.append("source_date missing/unclear")
+        if not rec.get("eligible_for_fact_lookup"):
+            reasons.append("eligible_for_fact_lookup=false")
+        if rec.get("acl_tier") != "standard_team":
+            reasons.append(f"restricted ACL tier ({rec.get('acl_tier')})")
+        return "; ".join(reasons) if reasons else "Not eligible"
+
+    # ------------------------------------------------------------------
+    # TS3032: Grounded Fact Extraction & Lookup (APPROVED Sources Only)
+    # ------------------------------------------------------------------
+    def _load_approved_fact_entries(self, role="standard_outreach"):
+        """Load atomic grounded facts strictly from APPROVED + authorized docs."""
+        allowed = validate_role(role)
+        placeholders = ",".join("?" for _ in allowed)
+        with self._connect() as conn:
+            docs = [
+                self._row_to_dict(r)
+                for r in conn.execute(
+                    f"""SELECT * FROM index_records
+                        WHERE record_type='document'
+                          AND acl_tier IN ({placeholders})
+                          AND approval_status='APPROVED'
+                          AND eligible_for_fact_lookup=1
+                          AND source_document IS NOT NULL
+                          AND source_date IS NOT NULL
+                        ORDER BY record_id""",
+                    allowed,
+                ).fetchall()
+            ]
+
+        facts = []
+        for doc in docs:
+            rel_path = doc.get("local_simulated_path")
+            if not rel_path:
+                continue
+            abs_path = os.path.join(self.base_dir, rel_path)
+            if not os.path.exists(abs_path):
+                continue
+
+            with open(abs_path, "r", encoding="utf-8") as f:
+                md_text = f.read()
+
+            # Parse markdown metadata header & fact bullets under ## sections
+            approval_detail = doc["field_notes"].get("approval_status") or "Approved"
+            m_app = re.search(r"\*\*Approval Status:\*\*\s*(.+)", md_text)
+            if m_app:
+                approval_detail = m_app.group(1).strip()
+
+            current_section = doc.get("page_or_section") or "Document Summary"
+            doc_citation = None
+            section_bullets = []
+            for raw_line in md_text.splitlines():
+                line = raw_line.strip()
+                if line.startswith("## "):
+                    current_section = line[3:].strip()
+                    continue
+                if line.startswith("- **") and ":**" in line:
+                    m = re.match(r"-\s+\*\*(.+?):\*\*\s*(.+)", line)
+                    if not m:
+                        continue
+                    label = m.group(1).strip()
+                    value = m.group(2).strip()
+                    # Skip top document metadata bullets; keep factual bullets under Facts section
+                    if label in (
+                        "Source Document",
+                        "Source Date",
+                        "Programme",
+                        "Approval Status",
+                        "Access Boundary",
+                        "Original Drive Link",
+                    ):
+                        continue
+                    if label in ("Source Citations", "Source Citation"):
+                        doc_citation = value
+                        continue
+                    section_bullets.append((current_section, label, value))
+
+            prog = doc.get("programme") or ""
+            for idx, (sec, label, value) in enumerate(section_bullets, start=1):
+                clean_value = re.sub(r"\*\*(.+?)\*\*", r"\1", value)
+                clean_value = re.sub(r"\*(.+?)\*", r"\1", clean_value)
+                facts.append(
+                    {
+                        "fact_id": f"{doc['record_id']}-F{idx:02d}",
+                        "record_id": doc["record_id"],
+                        "is_simulated": doc["is_simulated"],
+                        "programme": prog,
+                        "metric_label": label,
+                        "metric_value": clean_value,
+                        "source_document": doc["source_document"],
+                        "page_or_section": sec,
+                        "source_date": doc["source_date"],
+                        "approval_status": doc["approval_status"],
+                        "approval_detail": approval_detail,
+                        "source_citation": doc_citation,
+                        "acl_tier": doc["acl_tier"],
+                        "original_drive_url": doc.get("original_drive_url"),
+                        "drive_link_state": doc["field_states"].get("original_drive_url", "PENDING_DRIVE_ACCESS"),
+                        "local_simulated_path": rel_path,
+                        "source_href": (
+                            doc["original_drive_url"]
+                            if doc.get("original_drive_url")
+                            else f"/files/{urllib.parse.quote(rel_path.lstrip('/'))}?role={urllib.parse.quote(role)}"
+                        ),
+                    }
+                )
+        return facts
+
+    def search_facts(self, query="", role="standard_outreach"):
+        """Grounded fact lookup (TS3032) with calibrated refusal gate (R-07, R-08, R-09).
+
+        Only queries APPROVED, dated, eligible_for_fact_lookup=1, caller-authorized
+        documents. Never returns answers from unapproved drafts (SIM-11) or restricted
+        admin files (SIM-12). Returns explicit REFUSAL_MESSAGE whenever unsupported or
+        calibrated confidence < 0.82.
+        """
+        allowed = validate_role(role)
+        query_str = (query or "").strip()
+        approved_facts = self._load_approved_fact_entries(role=role)
+
+        if not query_str:
+            return {
+                "query": "",
+                "role": role,
+                "allowed_acl_tiers": list(allowed),
+                "status": "EMPTY_QUERY",
+                "refused": False,
+                "refusal_threshold": REFUSAL_THRESHOLD,
+                "approved_fact_count": len(approved_facts),
+                "results": [],
+                "message": "Enter a factual question about an approved CWS programme (e.g., Wild Seve compensation claims or Wild Shaale schools).",
+            }
+
+        raw_tokens = tokenize(query_str, drop_stopwords=False)
+        q_tokens = tokenize(query_str, drop_stopwords=True)
+        q_norm = normalize_text(query_str)
+
+        # Years explicitly asked for by user (e.g. 2026) — must be supported by the fact/source date
+        query_years = set(re.findall(r"\b(19\d{2}|20\d{2})\b", query_str))
+
+        # Check for hard out-of-scope / unapproved / restricted signal terms
+        raw_set = set(raw_tokens)
+        unsupported_hits = sorted(raw_set.intersection(OUT_OF_SCOPE_SIGNAL_TERMS))
+        # Allow "children" / "child" / "consent" / "dpdp" for Wild Shaale child safety rule
+        if unsupported_hits:
+            return {
+                "query": query_str,
+                "role": role,
+                "allowed_acl_tiers": list(allowed),
+                "status": "REFUSED_UNSUPPORTED",
+                "refused": True,
+                "confidence": 0.0,
+                "refusal_threshold": REFUSAL_THRESHOLD,
+                "answer": REFUSAL_MESSAGE,
+                "refusal_reason": (
+                    "No approved, authorized fact source supports the requested topic/entity "
+                    "(unapproved drafts and restricted files are strictly excluded per R-08/R-09)."
+                ),
+                "results": [],
+            }
+
+        if not q_tokens:
+            return {
+                "query": query_str,
+                "role": role,
+                "allowed_acl_tiers": list(allowed),
+                "status": "REFUSED_LOW_CONFIDENCE",
+                "refused": True,
+                "confidence": 0.0,
+                "refusal_threshold": REFUSAL_THRESHOLD,
+                "answer": REFUSAL_MESSAGE,
+                "refusal_reason": "Query lacked specific factual terms matching any approved CWS record.",
+                "results": [],
+            }
+
+        # Controlled synonym expansion strictly within the verified approved facts vocabulary
+        synonym_groups = [
+            {"claim", "claims", "compensation", "processed", "facilitated"},
+            {"family", "families", "household", "households", "settlement", "settlements", "village", "villages"},
+            {"reserve", "reserves", "focal", "bandipur", "nagarahole", "karnataka", "park", "parks", "location", "where"},
+            {"school", "schools", "rural", "education", "students", "reached"},
+            {"focus", "empathy", "ecological", "literacy", "children", "education", "curriculum"},
+            {"consent", "parental", "dpdp", "minor", "minors", "child", "classroom", "photography", "photo", "photos", "safety", "rule"},
+        ]
+
+        def expand_fact_vocab(fact):
+            base_text = " ".join([
+                fact["programme"],
+                fact["metric_label"],
+                fact["metric_value"],
+            ])
+            toks = set(tokenize(base_text, drop_stopwords=True))
+            expanded = set(toks)
+            for grp in synonym_groups:
+                if toks.intersection(grp):
+                    expanded.update(grp)
+            # Add programme sub-tokens
+            for pt in tokenize(fact["programme"]):
+                expanded.add(pt)
+            return toks, expanded
+
+        # Detect if query explicitly names Wild Seve or Wild Shaale
+        mentions_seve = "seve" in raw_set
+        mentions_shaale = "shaale" in raw_set
+
+        scored = []
+        for fact in approved_facts:
+            # Guard 1: Programme mismatch -> never cross-contaminate Wild Seve vs Wild Shaale
+            f_prog_toks = set(tokenize(fact["programme"]))
+            if mentions_seve and "seve" not in f_prog_toks:
+                continue
+            if mentions_shaale and "shaale" not in f_prog_toks:
+                continue
+
+            # Guard 2: Explicit year in query must exist in fact text or source_date year
+            fact_years = set(re.findall(r"\b(19\d{2}|20\d{2})\b", fact["metric_value"] + " " + (fact["source_date"] or "")))
+            if query_years and not query_years.issubset(fact_years):
+                continue
+
+            # Guard 3: Verify mandatory citation fields exist (R-07 / R-09)
+            if not fact.get("source_document") or not fact.get("source_date") or not fact.get("local_simulated_path"):
+                continue
+
+            direct_vocab, expanded_vocab = expand_fact_vocab(fact)
+            # Exclude programme tokens from topic coverage so "Wild Seve xyz" doesn't match blindly
+            prog_only = set(tokenize(fact["programme"])) | {"wild", "programme", "program"}
+            topic_q_tokens = [t for t in q_tokens if t not in prog_only]
+
+            # Count matched tokens
+            matched_direct = [t for t in q_tokens if t in direct_vocab]
+            matched_expanded = [t for t in q_tokens if t in expanded_vocab]
+
+            if not matched_expanded:
+                continue
+
+            # Require at least one topic-level hit if user gave topic terms beyond the programme name
+            if topic_q_tokens:
+                topic_hits = [t for t in topic_q_tokens if t in expanded_vocab]
+                if not topic_hits:
+                    continue
+                topic_coverage = len(topic_hits) / len(topic_q_tokens)
+            else:
+                # User literally asked just "Wild Seve" or "Wild Shaale" -> return all approved facts for that programme
+                topic_coverage = 1.0
+
+            overall_coverage = len(matched_expanded) / len(q_tokens)
+            direct_bonus = 0.08 if matched_direct else 0.0
+            prog_bonus = 0.07 if (mentions_seve or mentions_shaale) else 0.0
+            label_toks = set(tokenize(fact["metric_label"], drop_stopwords=True))
+            label_hits = len([t for t in topic_q_tokens if t in label_toks]) if topic_q_tokens else 0
+            label_ratio = (label_hits / len(topic_q_tokens)) if topic_q_tokens else 0.0
+
+            raw_score = 0.55 * topic_coverage + 0.35 * overall_coverage + direct_bonus + prog_bonus
+            confidence = min(0.99, round(raw_score, 3))
+
+            if confidence >= REFUSAL_THRESHOLD:
+                scored.append((confidence, label_ratio, len(matched_direct), fact))
+
+        scored.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]["fact_id"]))
+
+        if not scored:
+            return {
+                "query": query_str,
+                "role": role,
+                "allowed_acl_tiers": list(allowed),
+                "status": "REFUSED_LOW_CONFIDENCE",
+                "refused": True,
+                "confidence": 0.0,
+                "refusal_threshold": REFUSAL_THRESHOLD,
+                "answer": REFUSAL_MESSAGE,
+                "refusal_reason": (
+                    f"No approved source met the {REFUSAL_THRESHOLD:.2f} (82%) calibrated grounding "
+                    "threshold for this query. Per R-08/R-09, unapproved drafts and restricted files "
+                    "are excluded and no figure is guessed."
+                ),
+                "results": [],
+            }
+
+        # Keep top matches within 0.08 of the best confidence (and prefer direct label matches when present)
+        top_conf = scored[0][0]
+        top_label_ratio = scored[0][1]
+        cards = []
+        for conf, lratio, _dcount, fact in scored:
+            if top_conf - conf > 0.08:
+                continue
+            if top_label_ratio >= 0.5 and lratio < 0.25 and len(cards) >= 1:
+                continue
+            cards.append(
+                {
+                    "fact_id": fact["fact_id"],
+                    "record_id": fact["record_id"],
+                    "is_simulated": fact["is_simulated"],
+                    "confidence": conf,
+                    # Mandatory 6-field Data Card (TS3019 R-07)
+                    "data_card": {
+                        "1_metric_value": f"{fact['metric_label']}: {fact['metric_value']}",
+                        "2_programme": fact["programme"],
+                        "3_approved_source_document": fact["source_document"],
+                        "4_page_or_section": fact["page_or_section"],
+                        "5_source_date": fact["source_date"],
+                        "6_original_link": {
+                            "drive_url": fact["original_drive_url"],
+                            "drive_link_state": fact["drive_link_state"],
+                            "local_simulated_path": fact["local_simulated_path"],
+                            "href": fact["source_href"],
+                            "display_status": (
+                                fact["original_drive_url"]
+                                if fact["original_drive_url"]
+                                else f"Pending approved CWS Drive URL (simulated copy: {fact['local_simulated_path']})"
+                            ),
+                        },
+                    },
+                    "approval_status": fact["approval_status"],
+                    "approval_detail": fact["approval_detail"],
+                    "source_citation": fact["source_citation"],
+                    "human_review_required": True,
+                    "human_review_note": (
+                        "R-10 Pre-Publication Gate: A CWS staff reviewer must open the linked source "
+                        "and confirm approval currency before external use in a grant or press release."
+                    ),
+                }
+            )
+
+        return {
+            "query": query_str,
+            "role": role,
+            "allowed_acl_tiers": list(allowed),
+            "status": "SUPPORTED_APPROVED",
+            "refused": False,
+            "confidence": top_conf,
+            "refusal_threshold": REFUSAL_THRESHOLD,
+            "result_count": len(cards),
+            "results": cards,
+        }
 
 
 # ----------------------------------------------------------------------
@@ -1505,6 +1919,13 @@ def make_handler(engine):
                             filters[k[len("filter_"):]] = vals[0]
                     return self._send_json(engine.search_images(query=q, filters=filters, role=role))
 
+                if parsed.path == "/api/facts/sources":
+                    return self._send_json(engine.get_fact_sources(role=role, include_excluded_audit=False))
+
+                if parsed.path == "/api/facts/search":
+                    q = (qs.get("q") or [""])[0]
+                    return self._send_json(engine.search_facts(query=q, role=role))
+
                 if parsed.path.startswith("/files/"):
                     allowed = validate_role(role)
                     rel = urllib.parse.unquote(parsed.path[len("/files/"):]).lstrip("/")
@@ -1575,6 +1996,8 @@ def main():
         default=[],
         help="Image filter in key=value form (repeatable, e.g. --filter location=Bandipur)",
     )
+    parser.add_argument("--list-fact-sources", action="store_true", help="Print approved fact sources for role")
+    parser.add_argument("--search-facts", metavar="QUERY", help="Run grounded fact search")
     parser.add_argument("--json", action="store_true", help="Emit raw JSON output")
     args = parser.parse_args()
 
@@ -1586,6 +2009,11 @@ def main():
 
     if args.list_filters:
         res = engine.get_available_image_filters(role=args.role)
+        print(json.dumps(res, indent=2, ensure_ascii=False))
+        return
+
+    if args.list_fact_sources:
+        res = engine.get_fact_sources(role=args.role, include_excluded_audit=False)
         print(json.dumps(res, indent=2, ensure_ascii=False))
         return
 
@@ -1605,6 +2033,23 @@ def main():
                     f"  - {r['record_id']} | {r['filename']} | {r['rights']['usage_rights_tier']} "
                     f"| cleared={r['rights']['cleared_for_external']} | link={r['source_link']['display_text']}"
                 )
+        return
+
+    if args.search_facts is not None:
+        res = engine.search_facts(query=args.search_facts, role=args.role)
+        if args.json:
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        else:
+            print(f"Fact Search [{args.role}] q={args.search_facts!r} -> {res['status']}")
+            if res.get("refused"):
+                print(f"  REFUSED: {res['answer']}")
+                print(f"  Reason:  {res.get('refusal_reason')}")
+            else:
+                for c in res["results"]:
+                    dc = c["data_card"]
+                    print(f"  - [{c['confidence']:.2f}] {dc['1_metric_value']}")
+                    print(f"    Source: {dc['3_approved_source_document']} | Date: {dc['5_source_date']} | Section: {dc['4_page_or_section']}")
+                    print(f"    Link:   {dc['6_original_link']['display_status']}")
         return
 
     # Default: print summary & usage
