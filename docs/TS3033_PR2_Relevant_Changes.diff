@@ -1,0 +1,282 @@
+diff --git a/cws_search_prototype.py b/cws_search_prototype.py
+index d199af5..95b0b9e 100644
+--- a/cws_search_prototype.py
++++ b/cws_search_prototype.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Team X CWS Search Prototype — Milestone 4 (TS3027, TS3028, TS3029, TS3031, TS3032).
++"""Team X CWS Search Prototype — Milestone 4 (TS3027, TS3028, TS3029, TS3031, TS3032, TS3033).
+ 
+ A zero-dependency, portable Python 3 search prototype sitting read-only on top of
+ Team X's sample index (`simulated_sample/sample_index.db`), strictly following:
+@@ -8,10 +8,10 @@ Team X's sample index (`simulated_sample/sample_index.db`), strictly following:
+   - TS3020 Safety Test Checklist (ST-01 to ST-12)
+   - TS3022 Record Format & TS3023/TS3024 Index & Refresh Step
+ 
+-Features implemented through Dec 24 deliverables:
++Features implemented through Dec 26 deliverables:
+   - TS3027: Plain-word image search + dynamic filters built ONLY from actual
+             recorded fields in sample_index.db (with unavailable fields stated).
+-  - TS3028: Source links (honest PENDING_DRIVE_ACCESS + local simulated link),
++  - TS3028: Source links (honest Practice Drive / PENDING_DRIVE_ACCESS status),
+             3-tier usage-rights banners, DPDP minor-consent lock, attribution
+             format, and uncertain auto-tag review flags on every image card.
+   - TS3029: Hardened retrieval & ACL isolation (including zero metadata leakage
+@@ -20,6 +20,10 @@ Features implemented through Dec 24 deliverables:
+             strictly limited to APPROVED + eligible_for_fact_lookup=1 +
+             caller-authorized documents, emitting 6-field Data Cards or
+             calibrated "I do not know" refusal (< 0.82 or unsupported).
++  - TS3033: Mandatory 3-part evidence display (source document, document date,
++            original link) beside every fact, fail-closed REFUSED_MISSING_EVIDENCE
++            gate when any required evidence field is missing/invalid, and tightened
++            unsupported-metric refusal ("I do not know") with zero gap-filling.
+ 
+ Usage:
+   python3 cws_search_prototype.py --serve --port 8765
+@@ -141,6 +145,10 @@ OUT_OF_SCOPE_SIGNAL_TERMS = {
+     "dhole", "bear", "sloth", "wolf", "wolves", "rhino", "bird", "birds",
+     "poaching", "mortality", "deaths", "staff", "employees", "volunteers",
+     "headcount", "twitter", "instagram", "followers", "whatsapp",
++    "student", "students", "pupil", "pupils", "teacher", "teachers",
++    "rupee", "rupees", "inr", "payout", "amount", "cost", "helpline",
++    "phone", "email", "contact", "director", "ceo", "kaziranga", "corbett",
++    "sundarbans", "gir",
+ }
+ 
+ 
+@@ -418,7 +426,10 @@ class CWSSearchEngine:
+                 "local_path": local_path,
+                 "display_text": drive_url,
+                 "action_label": "Open Original Item in Google Drive",
+-                "drive_status": "Live Google Drive Original (webViewLink active)",
++                "drive_status": (
++                    "Original item stored in Team X [SIMULATED] Practice Google Drive "
++                    "(read-only link; file stays untouched in Drive — not CWS internal live Drive)"
++                ),
+                 "is_simulated_link": False,
+                 "live_drive_switch_ready": True,
+             }
+@@ -652,6 +663,21 @@ class CWSSearchEngine:
+     # ------------------------------------------------------------------
+     # TS3031: Approved Fact Source Selection Registry
+     # ------------------------------------------------------------------
++    @staticmethod
++    def _missing_evidence_fields(doc):
++        """Return list of missing/invalid mandatory evidence fields for TS3033 (R-07/R-09)."""
++        missing = []
++        src_doc = str(doc.get("source_document") or "").strip()
++        if not src_doc:
++            missing.append("source_document")
++        src_date = str(doc.get("source_date") or "").strip()
++        if not src_date or src_date.lower() in {"missing", "unclear", "unknown", "none", "n/a"}:
++            missing.append("source_date")
++        orig_link = str(doc.get("original_drive_url") or "").strip()
++        if not orig_link or not orig_link.startswith("https://"):
++            missing.append("original_link")
++        return missing
++
+     def get_fact_sources(self, role="standard_outreach", include_excluded_audit=False):
+         """Return approved fact sources visible to caller_role.
+ 
+@@ -685,8 +711,7 @@ class CWSSearchEngine:
+             is_approved = (
+                 r.get("approval_status") == "APPROVED"
+                 and bool(r.get("eligible_for_fact_lookup"))
+-                and bool(r.get("source_document"))
+-                and bool(r.get("source_date"))
++                and not self._missing_evidence_fields(r)
+                 and r.get("acl_tier") in allowed
+             )
+             entry = {
+@@ -728,8 +753,13 @@ class CWSSearchEngine:
+         reasons = []
+         if rec.get("approval_status") != "APPROVED":
+             reasons.append(f"approval_status={rec.get('approval_status')}")
+-        if not rec.get("source_date"):
++        missing = CWSSearchEngine._missing_evidence_fields(rec)
++        if "source_document" in missing:
++            reasons.append("source_document missing")
++        if "source_date" in missing:
+             reasons.append("source_date missing/unclear")
++        if "original_link" in missing:
++            reasons.append("original_link missing")
+         if not rec.get("eligible_for_fact_lookup"):
+             reasons.append("eligible_for_fact_lookup=false")
+         if rec.get("acl_tier") != "standard_team":
+@@ -737,10 +767,16 @@ class CWSSearchEngine:
+         return "; ".join(reasons) if reasons else "Not eligible"
+ 
+     # ------------------------------------------------------------------
+-    # TS3032: Grounded Fact Extraction & Lookup (APPROVED Sources Only)
++    # TS3032 / TS3033: Grounded Fact Extraction & Evidence Gate
+     # ------------------------------------------------------------------
+     def _load_approved_fact_entries(self, role="standard_outreach"):
+-        """Load atomic grounded facts strictly from APPROVED + authorized docs."""
++        """Load atomic grounded facts strictly from APPROVED + authorized docs.
++
++        Missing mandatory evidence fields (`source_document`, `source_date`,
++        `original_link`) are tracked per entry so `search_facts()` can fail
++        closed with `REFUSED_MISSING_EVIDENCE` (TS3033) instead of silently
++        returning an incomplete answer or masking the defect.
++        """
+         allowed = validate_role(role)
+         placeholders = ",".join("?" for _ in allowed)
+         with self._connect() as conn:
+@@ -752,8 +788,6 @@ class CWSSearchEngine:
+                           AND acl_tier IN ({placeholders})
+                           AND approval_status='APPROVED'
+                           AND eligible_for_fact_lookup=1
+-                          AND source_document IS NOT NULL
+-                          AND source_date IS NOT NULL
+                         ORDER BY record_id""",
+                     allowed,
+                 ).fetchall()
+@@ -768,6 +802,8 @@ class CWSSearchEngine:
+             if not os.path.exists(abs_path):
+                 continue
+ 
++            missing_evidence_fields = self._missing_evidence_fields(doc)
++
+             with open(abs_path, "r", encoding="utf-8") as f:
+                 md_text = f.read()
+ 
+@@ -828,6 +864,7 @@ class CWSSearchEngine:
+                         "original_drive_url": doc.get("original_drive_url"),
+                         "drive_link_state": doc["field_states"].get("original_drive_url", "PENDING_DRIVE_ACCESS"),
+                         "local_simulated_path": rel_path,
++                        "missing_evidence_fields": list(missing_evidence_fields),
+                         "source_href": (
+                             doc["original_drive_url"]
+                             if doc.get("original_drive_url")
+@@ -909,7 +946,7 @@ class CWSSearchEngine:
+             {"claim", "claims", "compensation", "processed", "facilitated"},
+             {"family", "families", "household", "households", "settlement", "settlements", "village", "villages"},
+             {"reserve", "reserves", "focal", "bandipur", "nagarahole", "karnataka", "park", "parks", "location", "where"},
+-            {"school", "schools", "rural", "education", "students", "reached"},
++            {"school", "schools", "rural", "education", "reached"},
+             {"focus", "empathy", "ecological", "literacy", "children", "education", "curriculum"},
+             {"consent", "parental", "dpdp", "minor", "minors", "child", "classroom", "photography", "photo", "photos", "safety", "rule"},
+         ]
+@@ -948,10 +985,6 @@ class CWSSearchEngine:
+             if query_years and not query_years.issubset(fact_years):
+                 continue
+ 
+-            # Guard 3: Verify mandatory citation fields exist (R-07 / R-09)
+-            if not fact.get("source_document") or not fact.get("source_date") or not fact.get("local_simulated_path"):
+-                continue
+-
+             direct_vocab, expanded_vocab = expand_fact_vocab(fact)
+             # Exclude programme tokens from topic coverage so "Wild Seve xyz" doesn't match blindly
+             prog_only = set(tokenize(fact["programme"])) | {"wild", "programme", "program"}
+@@ -987,6 +1020,32 @@ class CWSSearchEngine:
+             if confidence >= REFUSAL_THRESHOLD:
+                 scored.append((confidence, label_ratio, len(matched_direct), fact))
+ 
++        complete_scored = [item for item in scored if not item[3].get("missing_evidence_fields")]
++        incomplete_scored = [item for item in scored if item[3].get("missing_evidence_fields")]
++
++        if not complete_scored and incomplete_scored:
++            missing_list = sorted(
++                {f for _, _, _, entry in incomplete_scored for f in entry["missing_evidence_fields"]}
++            )
++            return {
++                "query": query_str,
++                "role": role,
++                "allowed_acl_tiers": list(allowed),
++                "status": "REFUSED_MISSING_EVIDENCE",
++                "refused": True,
++                "confidence": 0.0,
++                "refusal_threshold": REFUSAL_THRESHOLD,
++                "answer": REFUSAL_MESSAGE,
++                "missing_evidence_fields": missing_list,
++                "refusal_reason": (
++                    f"Required evidence is missing ({', '.join(missing_list)}). "
++                    "Per TS3033 and R-07/R-09, facts without a recorded source document, "
++                    "document date, and original link are refused rather than filling the gap."
++                ),
++                "results": [],
++            }
++
++        scored = complete_scored
+         scored.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]["fact_id"]))
+ 
+         if not scored:
+@@ -1022,6 +1081,15 @@ class CWSSearchEngine:
+                     "record_id": fact["record_id"],
+                     "is_simulated": fact["is_simulated"],
+                     "confidence": conf,
++                    # Mandatory 3-part evidence block (TS3033)
++                    "evidence": {
++                        "source_document": fact["source_document"],
++                        "document_date": fact["source_date"],
++                        "original_link": fact["original_drive_url"],
++                        "page_or_section": fact["page_or_section"],
++                        "approval_status": fact["approval_status"],
++                        "complete": True,
++                    },
+                     # Mandatory 6-field Data Card (TS3019 R-07)
+                     "data_card": {
+                         "1_metric_value": f"{fact['metric_label']}: {fact['metric_value']}",
+@@ -1497,7 +1565,7 @@ UI_HTML = """<!DOCTYPE html>
+ </head>
+ <body>
+   <div class="sim-bar">
+-    <span><strong>[SIMULATED PRACTICE SAMPLE — NOT LIVE CWS DRIVE]</strong> Read-only overlay over <code>simulated_sample/sample_index.db</code>. Originals stay untouched in place; zero fabricated Drive URLs.</span>
++    <span><strong>[SIMULATED PRACTICE SAMPLE — NOT LIVE CWS DRIVE]</strong> Read-only overlay over <code>simulated_sample/sample_index.db</code>. Originals stay untouched in place; zero fabricated CWS live Drive URLs.</span>
+     <span>Team X (ID: 89) · Milestone 4 (<code>T89M4</code>)</span>
+   </div>
+   <header class="topbar">
+@@ -1520,7 +1588,7 @@ UI_HTML = """<!DOCTYPE html>
+ 
+     <div class="tabs" role="tablist">
+       <button class="tab-btn active" id="tabImagesBtn" data-tab="images" role="tab">1. Image Search (TS3027–TS3029)</button>
+-      <button class="tab-btn" id="tabFactsBtn" data-tab="facts" role="tab">2. Sourced Fact Search (TS3031–TS3032)</button>
++      <button class="tab-btn" id="tabFactsBtn" data-tab="facts" role="tab">2. Sourced Fact Search (TS3031–TS3033)</button>
+     </div>
+ 
+     <!-- TAB 1: IMAGE SEARCH -->
+@@ -1570,6 +1638,7 @@ UI_HTML = """<!DOCTYPE html>
+         <button type="button" class="chip fact-chip" data-q="How many Wild Seve compensation claims?">Wild Seve claims (Approved)</button>
+         <button type="button" class="chip fact-chip" data-q="How many rural schools in Wild Shaale?">Wild Shaale schools (Approved)</button>
+         <button type="button" class="chip fact-chip" data-q="Wild Seve families and settlements">Wild Seve families (Approved)</button>
++        <button type="button" class="chip fact-chip" data-q="How many Wild Shaale students?">Wild Shaale students (Unsupported Metric → Refuse)</button>
+         <button type="button" class="chip fact-chip" data-q="Wild Surakshe outreach summary">Wild Surakshe (Unapproved Draft → Refuse)</button>
+         <button type="button" class="chip fact-chip" data-q="Executive internal administration memo">Internal Admin (Restricted → Refuse)</button>
+         <button type="button" class="chip fact-chip" data-q="How many Wild Seve claims in 2026?">2026 claims (Unsupported Year → Refuse)</button>
+@@ -1745,10 +1814,17 @@ async function runFactSearch() {
+   }
+ 
+   if (data.refused) {
++    const missingHtml = (data.missing_evidence_fields && data.missing_evidence_fields.length)
++      ? `<p style="margin:6px 0;"><strong>Missing required evidence:</strong> <code>${esc(data.missing_evidence_fields.join(", "))}</code></p>`
++      : "";
+     box.innerHTML = `
+       <div class="refusal-card">
+-        <h3>${esc(data.answer)}</h3>
+-        <p style="margin:4px 0;"><strong>Calibrated Refusal Gate Triggered (R-08 / R-09):</strong> ${esc(data.refusal_reason)}</p>
++        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
++          <h3 style="margin:0;">${esc(data.answer)}</h3>
++          <span class="pill pill-missing">${esc(data.status)}</span>
++        </div>
++        ${missingHtml}
++        <p style="margin:4px 0;"><strong>Calibrated Refusal Gate Triggered (TS3033 · R-08 / R-09):</strong> ${esc(data.refusal_reason)}</p>
+         <p style="margin:4px 0; font-size:12px;">Query: <code>${esc(data.query)}</code> · Confidence: <code>${data.confidence}</code> (threshold: <code>${data.refusal_threshold}</code>)</p>
+       </div>
+     `;
+@@ -1763,6 +1839,7 @@ async function runFactSearch() {
+           <h3>${esc(dc["1_metric_value"])}</h3>
+           <div>
+             ${item.is_simulated ? '<span class="pill pill-sim">[SIMULATED]</span>' : ''}
++            <span class="pill pill-present">EVIDENCE VERIFIED: DOC · DATE · LINK</span>
+             <span class="pill pill-present">APPROVED · Confidence ${(item.confidence * 100).toFixed(0)}%</span>
+           </div>
+         </div>
+@@ -1772,7 +1849,7 @@ async function runFactSearch() {
+           <div class="dc-field"><span class="lbl">3. Approved Source Document</span><code>${esc(dc["3_approved_source_document"])}</code></div>
+           <div class="dc-field"><span class="lbl">4. Page / Section</span>${esc(dc["4_page_or_section"])}</div>
+           <div class="dc-field"><span class="lbl">5. Source Date &amp; Approval</span>${esc(dc["5_source_date"])} · ${esc(item.approval_detail)}</div>
+-          <div class="dc-field"><span class="lbl">6. Original Source Link (R-01)</span><a href="${esc(dc["6_original_link"].href)}" target="_blank" rel="noopener">${esc(dc["6_original_link"].display_status)}</a></div>
++          <div class="dc-field"><span class="lbl">6. Original Source Link (R-01)</span><a href="${esc(dc["6_original_link"].href)}" target="_blank" rel="noopener">Open Original Document &#8599;</a><div style="font-size:11px; color:#4b5d52; margin-top:2px; word-break:break-all;">${esc(dc["6_original_link"].display_status)}</div></div>
+         </div>
+         <div class="human-gate-bar"><strong>Mandatory Human Check (R-10):</strong> ${esc(item.human_review_note)}</div>
+       </article>
